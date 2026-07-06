@@ -1,4 +1,4 @@
-  gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
 console.log("GSAP Loaded Successfully");
 
@@ -40,6 +40,7 @@ function initAll(){
   initPageWipe();
   initFooterPing();
   initSpotlight();
+  initThemeToggle();
 }
 
 function buildMarquee(){
@@ -349,19 +350,23 @@ function initSpotlight(){
 window.addEventListener("scroll", () => {
 
     const nav = document.querySelector("nav");
-
-    if(window.scrollY > 60){
-
-        nav.style.background = "rgba(0,0,0,.55)";
-        nav.style.padding = "12px 0";
-        nav.style.borderBottom = "1px solid rgba(255,255,255,.08)";
-
-    }else{
-
-        nav.style.background = "transparent";
-        nav.style.padding = "18px 0";
-        nav.style.borderBottom = "none";
-
-    }
+    nav.classList.toggle("scrolled", window.scrollY > 60);
 
 });
+
+/* ---------- LIGHT / DARK THEME TOGGLE ---------- */
+function initThemeToggle(){
+  const btn=document.getElementById('themeToggle');
+  if(!btn) return;
+
+  btn.addEventListener('click',()=>{
+    const isLight=document.documentElement.getAttribute('data-theme')==='light';
+    if(isLight){
+      document.documentElement.removeAttribute('data-theme');
+      try{ localStorage.setItem('theme','dark'); }catch(e){}
+    }else{
+      document.documentElement.setAttribute('data-theme','light');
+      try{ localStorage.setItem('theme','light'); }catch(e){}
+    }
+  });
+}

@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tejas N. — UI/UX & Graphic Designer</title>
+<script>
+(function(){
+  try{
+    var stored=localStorage.getItem('theme');
+    var wantLight = stored ? stored==='light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+    if(wantLight){ document.documentElement.setAttribute('data-theme','light'); }
+  }catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,6 +50,10 @@
     <li><a href="#contact" data-nav>Contact</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:1rem;">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" data-cursor="Theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
     <button class="nav-cta magnetic" onclick="window.location.href='mailto:tejasjoy1@gmail.com'" data-cursor="Email">Say hi ↗</button>
     <button class="nav-burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -189,6 +202,7 @@
   <div class="contact-right reveal stagger-1">
     <a href="mailto:tejasjoy1@gmail.com" class="contact-link" data-cursor="Mail"><span>tejasjoy1@gmail.com</span><small>Email ↗</small></a>
     <a href="https://instagram.com/tejasjoy_02" class="contact-link" target="_blank" data-cursor="Visit"><span>@tejasjoy_02</span><small>Instagram ↗</small></a>
+    <a href="assets/Tejas_N_Resume.pdf" class="contact-link" download="Tejas_N_Resume.pdf" data-cursor="Download"><span>Resume</span><small>Download ↓</small></a>
   </div>
 </div>
 
