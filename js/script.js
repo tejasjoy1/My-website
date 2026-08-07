@@ -431,3 +431,74 @@ if(grid){
     });
 
 }
+
+/* ==========================
+Premium Work Hover
+========================== */
+
+document.querySelectorAll(".work-item")
+.forEach(card=>{
+
+let targetX=0;
+let targetY=0;
+
+let currentX=0;
+let currentY=0;
+
+let running=false;
+
+function animate(){
+
+currentX+=(targetX-currentX)*0.08;
+currentY+=(targetY-currentY)*0.08;
+
+card.style.transform=
+
+`translateY(-4px)
+ rotateX(${-currentY*2}deg)
+ rotateY(${currentX*2}deg)
+ scale(1.01)`;
+
+if(running){
+
+requestAnimationFrame(animate);
+
+}
+
+}
+
+card.addEventListener("mousemove",e=>{
+
+const rect=card.getBoundingClientRect();
+
+const x=e.clientX-rect.left;
+
+const y=e.clientY-rect.top;
+
+card.style.setProperty("--mouse-x",`${x}px`);
+
+card.style.setProperty("--mouse-y",`${y}px`);
+
+targetX=((x/rect.width)-0.5);
+
+targetY=((y/rect.height)-0.5);
+
+if(!running){
+
+running=true;
+
+animate();
+
+}
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+running=false;
+
+card.style.transform="";
+
+});
+
+});

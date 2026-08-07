@@ -261,9 +261,33 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
 .hero-left { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
 .hero-desc { font-size: 1.1rem; line-height: 1.9; color: var(--muted); max-width: 620px; margin-top: 1rem; }
-.hero-right { display: flex; flex-direction: column; gap: 1.3rem; align-items: flex-start; }
-.availability-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .42rem 1rem; border-radius: 100px; border: 1px solid rgba(229,35,27,.4); background: rgba(229,35,27,.1); font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .05em; color: var(--accent); text-transform: uppercase; }
-.hero-stats { display: flex; gap: 2.2rem; }
+.hero-right{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:380px;          /* Same width as image */
+    margin:0 auto;
+    gap:1.4rem;
+}
+.availability-pill{
+    width:100%;
+    justify-content:center;
+}
+.hero-stats{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-align:center;
+}
+
+.availability-pill{
+    align-self:center;
+}
+
+.hero-cta{
+    align-self:center;
+}
 .hstat p { font-family: 'DotGothic16', monospace; font-size: 1.9rem; line-height: 1; }
 .hstat span { display: block; margin-top: .3rem; font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .hero-cta { display: inline-flex; align-items: center; gap: .8rem; padding: 1rem 2rem; border-radius: 100px; border: 1px solid var(--border); background: var(--ink); color: var(--bg); font-weight: 600; transition: .35s, background .3s, color .3s; }
@@ -456,5 +480,107 @@ footer { padding: 1rem 2.5rem; display: flex; align-items: center; justify-conte
     radial-gradient(circle at center,
         transparent 20%,
         rgba(0,0,0,.45) 80%);
+
+}
+
+/* =====================================
+   Premium Work Card Hover
+===================================== */
+
+.work-item{
+
+    position:relative;
+
+    overflow:hidden;
+
+    transform-style:preserve-3d;
+
+    transition:
+
+    border-color .35s,
+
+    box-shadow .35s,
+
+    background .35s;
+
+}
+
+.work-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(
+
+        280px circle at
+
+        var(--mouse-x,50%)
+
+        var(--mouse-y,50%),
+
+        rgba(255,255,255,.04),
+
+        transparent 60%
+
+    );
+
+    opacity:0;
+
+    transition:opacity .35s;
+
+}
+
+.work-item:hover::before{
+
+    opacity:1;
+
+}
+
+.work-item:hover{
+
+    border-color:var(--accent);
+
+    box-shadow:
+
+    0 18px 40px rgba(0,0,0,.08);
+
+}
+
+.work-main h3{
+
+    transition:
+
+    transform .35s;
+
+}
+
+.work-item:hover .work-main h3{
+
+    transform:translateX(6px);
+
+}
+
+.work-arrow{
+
+    transition:
+
+    transform .35s;
+
+}
+
+.work-item:hover .work-arrow{
+
+    transform:
+
+    rotate(45deg)
+
+    scale(1.2);
 
 }
