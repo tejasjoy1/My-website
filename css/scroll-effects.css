@@ -1,0 +1,169 @@
+/* ============================================================
+   SCROLL-EFFECTS.CSS
+   ------------------------------------------------------------
+   Two independent features:
+   1. .pinned-layout / .pinned-card — the sticky sidebar that
+      runs alongside Services → Work → About → Contact, and
+      swaps content while a work item is in view.
+   2. .word — per-word spans (added at runtime by scroll-effects.js)
+      for the paragraph text-reveal effect.
+   ============================================================ */
+
+/* ---------- 1. PINNED SIDEBAR LAYOUT ---------- */
+
+.pinned-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  align-items: start;
+  gap: 0;
+}
+
+/* The right-hand column just holds your existing sections
+   unchanged — this rule stops the grid from stretching them
+   in ways their own internal widths don't expect. */
+.pinned-main {
+  min-width: 0;
+}
+
+.pinned-card {
+  position: sticky;
+  top: 5.5rem; /* clears the sticky nav */
+  margin: 2rem 2.5rem 2rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  transition: background .3s, border-color .3s, transform .4s cubic-bezier(.16,1,.3,1);
+}
+
+.pinned-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--hero-visual-bg);
+}
+
+.pinned-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity .35s ease;
+}
+
+/* Shown instead of an image when a work item has no preview photo set
+   (see data-preview on .work-item in the HTML) — still reads as
+   intentional rather than a broken/missing image. */
+.pinned-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DotGothic16', monospace;
+  font-size: 2.4rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pinned-card-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.pinned-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .7rem;
+  transition: opacity .25s ease;
+}
+.pinned-card-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.pinned-card-title {
+  font-family: 'DotGothic16', monospace;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  letter-spacing: .01em;
+  transition: opacity .25s ease;
+}
+
+.pinned-card-sub {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-top: .35rem;
+  line-height: 1.6;
+  transition: opacity .25s ease;
+}
+
+.pinned-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: 1.1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: .55rem 1rem;
+  border-radius: 100px;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.pinned-card-cta:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Brief crossfade whenever swap() updates the text/image content,
+   so it reads as a deliberate transition rather than a hard cut. */
+.pinned-card.swapping .pinned-card-eyebrow,
+.pinned-card.swapping .pinned-card-title,
+.pinned-card.swapping .pinned-card-sub,
+.pinned-card.swapping .pinned-card-media img {
+  opacity: 0;
+}
+
+@media (max-width: 980px) {
+  .pinned-layout {
+    grid-template-columns: 1fr;
+  }
+  .pinned-card {
+    position: static;
+    margin: 0 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .pinned-card {
+    margin: 0 1.2rem 1.6rem;
+  }
+}
+
+/* ---------- 2. WORD-REVEAL TEXT ---------- */
+
+.word-reveal .word {
+  display: inline-block;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-reveal .word {
+    opacity: 1 !important;
+  }
+}
