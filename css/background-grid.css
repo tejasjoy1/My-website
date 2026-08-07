@@ -1,0 +1,166 @@
+/**
+ * Premium Aesthetic Dual-Grid Overlay with Electrical Mouse Glow
+ * Features: Dynamic ambient spotlight, electrical proximity glow, dual-scale sizing.
+ */
+
+:root {
+  /* Ambient Grid (Base) */
+  --bg-grid-color-main: rgba(255,255,255,.0.025);
+  --bg-grid-color-sub: rgba(255,255,255,.008);
+  
+  /* Electrical Proximity Glow */
+  --bg-grid-glow-main: rgba(255,255,255,.045);
+  --bg-grid-glow-sub: rgba(255,255,255,.0.015);
+  
+  /* Grid Dimensions */
+  --bg-grid-size-main: 120px;
+  --bg-grid-size-sub: 30px;
+  
+  /* Initial Coordinates */
+  --spotlight-x: 50vw;
+  --spotlight-y: 50vh;
+  --glow-x: 50vw;
+  --glow-y: 50vh;
+}
+
+/* Light Theme Support */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-grid-color-main: rgba(0, 0, 0, 0.08);
+    --bg-grid-color-sub: rgba(0, 0, 0, 0.035);
+    --bg-grid-glow-main: rgba(0, 0, 0, 0.35);
+    --bg-grid-glow-sub: rgba(0, 0, 0, 0.15);
+  }
+}
+
+body.light-theme, [data-theme="light"] {
+  --bg-grid-color-main: rgba(0, 0, 0, 0.08);
+  --bg-grid-color-sub: rgba(0, 0, 0, 0.035);
+  --bg-grid-glow-main: rgba(0, 0, 0, 0.35);
+  --bg-grid-glow-sub: rgba(0, 0, 0, 0.15);
+}
+
+/* 1. Wrapper: Handles viewport sizing and ambient spotlight mask */
+.background-grid-wrapper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0; 
+  overflow: hidden;
+
+  -webkit-mask-image: radial-gradient(
+    circle 800px at var(--spotlight-x) var(--spotlight-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0) 80%
+  );
+  mask-image: radial-gradient(
+    circle 800px at var(--spotlight-x) var(--spotlight-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0) 80%
+  );
+}
+
+/* 2. Inner Grid: Handles parallax panning */
+.background-grid {
+  position: absolute;
+  inset: -150px; /* Oversized by 150px to allow panning */
+  will-change: transform;
+}
+
+/* 3. Base Grid Drift */
+.background-grid::before,
+.background-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: bgGridDrift 40s linear infinite;
+}
+
+.background-grid::before {
+  background-size: var(--bg-grid-size-sub) var(--bg-grid-size-sub);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-color-sub) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-color-sub) 1px, transparent 1px);
+}
+
+.background-grid::after {
+  background-size: var(--bg-grid-size-main) var(--bg-grid-size-main);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-color-main) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-color-main) 1px, transparent 1px);
+}
+
+/* 4. NEW: Dynamic Electrical Glow Layer (Injected via JS) */
+.background-grid-glow {
+  position: absolute;
+  inset: 0; /* Inherits the oversized dimensions & parallax of its parent perfectly */
+  pointer-events: none;
+  
+  /* 140px smooth radial mask to reveal the brighter lines below the cursor */
+  -webkit-mask-image: radial-gradient(
+    180px circle at var(--glow-x) var(--glow-y),
+    rgba(0,0,0,.75) 0%,
+    rgba(0,0,0,.35) 45%,
+    rgba(0,0,0,.10) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    180px circle at var(--glow-x) var(--glow-y),
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,.85) 25%,
+    rgba(0,0,0,.25) 65%,
+    rgba(0,0,0,0) 100%
+  );
+  will-change: mask-image, -webkit-mask-image;
+}
+
+/* Duplicated grid using the brighter glow variables for the energy effect */
+.background-grid-glow::before,
+.background-grid-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  filter: blur(.4px);
+  will-change: transform;
+  animation: bgGridDrift 40s linear infinite;
+}
+
+.background-grid-glow::before {
+  background-size: var(--bg-grid-size-sub) var(--bg-grid-size-sub);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-glow-sub) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-glow-sub) 1px, transparent 1px);
+}
+
+.background-grid-glow::after {
+  background-size: var(--bg-grid-size-main) var(--bg-grid-size-main);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-glow-main) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-glow-main) 1px, transparent 1px);
+}
+
+/* Drift Animation */
+@keyframes bgGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--bg-grid-size-main), var(--bg-grid-size-main), 0); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .background-grid {
+    transform: none !important;
+  }
+  .background-grid::before,
+  .background-grid::after {
+    animation: none !important;
+  }
+  /* Disable the interactive glow but keep the static base grid visible */
+  .background-grid-glow {
+    display: none !important; 
+  }
+}
