@@ -28,7 +28,79 @@
 
 </head>
 <body>
-  <div class="spotlight"></div>
+
+<!-- =========================================
+<!-- =========================================
+     PORTFOLIO LOADING / INTRO
+========================================= -->
+<div id="loader">
+    <div class="boot">
+        initializing<span class="cursor-blink"></span>
+    </div>
+</div>
+<audio
+    id="portfolio-music"
+    src="assets/audio/alexzavesa-calm-inspiring-technology-logo-short-version-518993.mp3"
+    preload="auto"
+></audio>
+<div
+    id="portfolio-intro"
+    role="button"
+    tabindex="0"
+    aria-label="Enter portfolio"
+>
+
+    <img
+        id="portfolio-loading-image"
+        src="assets/images/portfolio-loading.png"
+        alt="Tejas portfolio introduction"
+    >
+<div class="coffee-steam" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<div class="loader-dust" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+<div class="loader-enter-cursor" aria-hidden="true">
+    <span>ENTER</span>
+    <span class="loader-enter-arrow">↗</span>
+</div>
+<div class="loader-sunlight" aria-hidden="true"></div>
+<div class="plant-motion" aria-hidden="true">
+
+    <!-- Left plant -->
+    <div class="leaf leaf-left-1"></div>
+    <div class="leaf leaf-left-2"></div>
+    <div class="leaf leaf-left-3"></div>
+
+    <!-- Right plant -->
+    <div class="leaf leaf-right-1"></div>
+    <div class="leaf leaf-right-2"></div>
+    <div class="leaf leaf-right-3"></div>
+
+</div>
+
+<div class="loader-enter-prompt" aria-hidden="true">
+    <span class="loader-enter-line"></span>
+
+    <div class="loader-enter-copy">
+        <span class="loader-enter-index">01</span>
+        <span>CLICK TO ENTER</span>
+        <span class="loader-enter-symbol">↗</span>
+    </div>
+</div>
+</div>
+
+<!-- =========================================
+     EXISTING WEBSITE
+========================================= -->
+
+<div class="spotlight"></div>
 <div class="spotlight"></div>
 <div class="background-grid-wrapper" aria-hidden="true">
     <div class="background-grid"></div>
@@ -39,9 +111,6 @@
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
 
-<div id="loader">
-  <div class="boot mono" id="bootText">&gt; initializing<span class="cursor-blink"></span></div>
-</div>
 
 <div id="site" style="opacity:0;transition:opacity .5s;">
 

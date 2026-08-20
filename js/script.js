@@ -1,25 +1,253 @@
 gsap.registerPlugin(ScrollTrigger);
 console.log("GSAP Loaded Successfully");
 
-window.addEventListener('load', () => {
-  const boot = document.getElementById('bootText');
-  const lines = ['&gt; initializing', '&gt; loading modules... done', '&gt; tejas.n / ready'];
-  let i = 0;
+/* =========================================================
+   PORTFOLIO INTRO
+========================================================= */
+
+let portfolioStarted = false;
+
+window.addEventListener("load", () => {
+  const intro = document.getElementById("portfolio-intro");
+  const image = document.getElementById("portfolio-loading-image");
+  const site = document.getElementById("site");
+  const loader = document.getElementById("loader");
   
-  const iv = setInterval(() => {
-    i++;
-    if (i < lines.length) { 
-      boot.innerHTML = lines[i] + '<span class="cursor-blink"></span>'; 
-    } else {
-      clearInterval(iv);
-      setTimeout(() => {
-        document.getElementById('loader').classList.add('hide');
-        document.getElementById('site').style.opacity = '1';
-        initAll();
-      }, 1500);
+  // Safely define laptop and fallback to prevent ReferenceErrors
+  const laptop = document.getElementById("laptop");
+  const fallback = document.getElementById("fallback");
+
+  console.log("Portfolio intro loaded");
+
+  if (!intro || !image || !site) {
+    console.error("Portfolio intro elements are missing.");
+    return;
+  }
+  /* =====================================================
+   INITIAL BOOT SCREEN
+===================================================== */
+
+if (loader) {
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 1200);
+}
+  /* =====================================================
+   LOADER ENTER CURSOR
+===================================================== */
+
+const loaderCursor =
+    document.querySelector(".loader-enter-cursor");
+    const finePointer = window.matchMedia(
+    '(hover: hover) and (pointer: fine)'
+).matches;
+
+
+if (loaderCursor && finePointer) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        loaderCursor.style.left = `${mouseX}px`;
+        loaderCursor.style.top = `${mouseY}px`;
+
+        /*
+         * Central laptop hotspot.
+         * Adjust these four values later if needed.
+         */
+        const inLaptopArea =
+            mouseX > window.innerWidth * 0.28 &&
+            mouseX < window.innerWidth * 0.72 &&
+            mouseY > window.innerHeight * 0.30 &&
+            mouseY < window.innerHeight * 0.78;
+
+        if (inLaptopArea && !portfolioStarted) {
+            loaderCursor.classList.add("visible");
+        } else {
+            loaderCursor.classList.remove("visible");
+        }
+
+    }, { passive: true });
+}
+
+const enterPrompt =
+    document.querySelector(".loader-enter-prompt");
+
+if (loaderCursor && enterPrompt && finePointer) {
+
+    window.addEventListener("mousemove", (e) => {
+
+        const inLaptopArea =
+            e.clientX > window.innerWidth * 0.28 &&
+            e.clientX < window.innerWidth * 0.72 &&
+            e.clientY > window.innerHeight * 0.30 &&
+            e.clientY < window.innerHeight * 0.78;
+
+        enterPrompt.classList.toggle(
+            "active",
+            inLaptopArea && !portfolioStarted
+        );
+
+    }, { passive: true });
+
+}
+  /* =====================================================
+   SUBTLE LOADER MOUSE PARALLAX
+===================================================== */
+
+if (finePointer) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth) - 0.5;
+        const y = (e.clientY / window.innerHeight) - 0.5;
+
+        targetX = x * 5;
+        targetY = y * 5;
+    }, { passive: true });
+
+function loaderParallaxLoop() {
+    currentX += (targetX - currentX) * 0.05;
+    currentY += (targetY - currentY) * 0.05;
+
+    if (!portfolioStarted) {
+
+        const time = performance.now();
+
+        // Very slow breathing
+        const breath =
+            1 + Math.sin(time * 0.00045) * 0.006;
+
+        // Very subtle brightness breathing
+        const brightness =
+            1 + Math.sin(time * 0.00045 + 0.8) * 0.012;
+
+        image.style.transform =
+            `translate3d(${currentX}px, ${currentY}px, 0) scale(${breath})`;
+
+        image.style.filter =
+            `brightness(${brightness})`;
     }
-  }, 380);
+
+    requestAnimationFrame(loaderParallaxLoop);
+}
+
+    loaderParallaxLoop();
+}
+  /* Hide actual portfolio initially */
+  site.style.opacity = "0";
+
+  /* =====================================================
+     ENTER PORTFOLIO
+  ===================================================== */
+  function enterPortfolio() {
+    if (portfolioStarted) return;
+    portfolioStarted = true;
+const music = document.getElementById("portfolio-music");
+
+if (music) {
+    music.volume = 0;
+
+    music.play().then(() => {
+        let volume = 0;
+
+        const fadeIn = setInterval(() => {
+            volume += 0.01;
+            music.volume = Math.min(volume, 0.18);
+
+            if (volume >= 0.18) {
+                clearInterval(fadeIn);
+            }
+        }, 80);
+    }).catch(() => {
+        console.log("Audio playback was blocked.");
+    });
+}
+
+    console.log("ENTER PORTFOLIO");
+
+/* Disable further clicks */
+intro.style.pointerEvents = "none";
+
+/* Release the inline parallax transform */
+image.style.transform = "";
+image.style.filter = "";
+
+/* Start cinematic zoom */
+intro.classList.add("entering");
+
+    /* Reveal real website */
+    setTimeout(() => {
+      site.style.opacity = "1";
+    }, 1300);
+
+    /* Fade intro */
+    setTimeout(() => {
+      intro.classList.add("hidden");
+    }, 1450);
+
+    /* Remove intro */
+    setTimeout(() => {
+      intro.remove();
+
+      /* Start existing website */
+      if (typeof initAll === "function") {
+        initAll();
+      }
+      console.log("PORTFOLIO READY");
+    }, 1900);
+  }
+
+  /* =====================================================
+     CLICK ANYWHERE ON INTRO
+  ===================================================== */
+  intro.addEventListener("click", enterPortfolio);
+
+  /* =====================================================
+     TOUCH / MOBILE
+  ===================================================== */
+  intro.addEventListener("touchend", (event) => {
+    event.preventDefault();
+    enterPortfolio();
+  }, { passive: false });
+
+  /* =====================================================
+     KEYBOARD ACCESSIBILITY
+  ===================================================== */
+  intro.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      enterPortfolio();
+    }
+  });
+
+  /* =====================================================
+     ADDITIONAL TRIGGERS (Desktop / Fallback)
+  ===================================================== */
+  if (laptop) {
+    laptop.addEventListener("click", enterPortfolio);
+    laptop.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      enterPortfolio();
+    }, { passive: false });
+  }
+
+  if (fallback) {
+    fallback.addEventListener("click", enterPortfolio);
+  }
 });
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
 
 function initAll() {
   buildMarquee();
@@ -174,6 +402,7 @@ function initCursor() {
 function initMagnetic() {
   const isFinePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if (!isFinePointer) return;
+  
   document.querySelectorAll('.magnetic').forEach(el => {
     el.addEventListener('mousemove', (e) => {
       const r = el.getBoundingClientRect();
@@ -181,7 +410,9 @@ function initMagnetic() {
       const y = e.clientY - r.top - r.height / 2;
       el.style.transform = `translate(${x * 0.28}px, ${y * 0.35}px)`;
     });
-    el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+    el.addEventListener('mouseleave', () => { 
+      el.style.transform = 'translate(0,0)'; 
+    });
   });
 }
 
@@ -226,16 +457,19 @@ function initMobileMenu() {
   const burger = document.getElementById('burger');
   const menu = document.getElementById('mobileMenu');
   const backdrop = document.getElementById('menuBackdrop');
+  
   function close() {
     burger.classList.remove('open');
     menu.classList.remove('open');
     backdrop.classList.remove('open');
   }
+  
   burger.addEventListener('click', () => {
     const open = menu.classList.toggle('open');
     burger.classList.toggle('open', open);
     backdrop.classList.toggle('open', open);
   });
+  
   backdrop.addEventListener('click', close);
   document.querySelectorAll('[data-nav-mobile]').forEach(a => a.addEventListener('click', close));
 }
@@ -415,90 +649,55 @@ function initThemeToggle() {
 
 const grid = document.querySelector(".animated-grid");
 
-if(grid){
-
-    document.addEventListener("mousemove",(e)=>{
-
-        const x =
-        (e.clientX/window.innerWidth-.5)*15;
-
-        const y =
-        (e.clientY/window.innerHeight-.5)*15;
-
-        grid.style.transform =
-        `translate(${x}px,${y}px)`;
-
-    });
-
+if(grid) {
+  document.addEventListener("mousemove", (e) => {
+    const x = (e.clientX / window.innerWidth - .5) * 15;
+    const y = (e.clientY / window.innerHeight - .5) * 15;
+    grid.style.transform = `translate(${x}px, ${y}px)`;
+  });
 }
 
 /* ==========================
-Premium Work Hover
+   Premium Work Hover
 ========================== */
 
-document.querySelectorAll(".work-item")
-.forEach(card=>{
+document.querySelectorAll(".work-item").forEach(card => {
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let running = false;
 
-let targetX=0;
-let targetY=0;
+  function animate() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
 
-let currentX=0;
-let currentY=0;
+    card.style.transform = `translateY(-4px) rotateX(${-currentY * 2}deg) rotateY(${currentX * 2}deg) scale(1.01)`;
 
-let running=false;
+    if (running) {
+      requestAnimationFrame(animate);
+    }
+  }
 
-function animate(){
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-currentX+=(targetX-currentX)*0.08;
-currentY+=(targetY-currentY)*0.08;
+    card.style.setProperty("--mouse-x", `${x}px`);
+    card.style.setProperty("--mouse-y", `${y}px`);
 
-card.style.transform=
+    targetX = ((x / rect.width) - 0.5);
+    targetY = ((y / rect.height) - 0.5);
 
-`translateY(-4px)
- rotateX(${-currentY*2}deg)
- rotateY(${currentX*2}deg)
- scale(1.01)`;
+    if (!running) {
+      running = true;
+      animate();
+    }
+  });
 
-if(running){
-
-requestAnimationFrame(animate);
-
-}
-
-}
-
-card.addEventListener("mousemove",e=>{
-
-const rect=card.getBoundingClientRect();
-
-const x=e.clientX-rect.left;
-
-const y=e.clientY-rect.top;
-
-card.style.setProperty("--mouse-x",`${x}px`);
-
-card.style.setProperty("--mouse-y",`${y}px`);
-
-targetX=((x/rect.width)-0.5);
-
-targetY=((y/rect.height)-0.5);
-
-if(!running){
-
-running=true;
-
-animate();
-
-}
-
-});
-
-card.addEventListener("mouseleave",()=>{
-
-running=false;
-
-card.style.transform="";
-
-});
-
+  card.addEventListener("mouseleave", () => {
+    running = false;
+    card.style.transform = "";
+  });
 });
