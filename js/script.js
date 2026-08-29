@@ -795,3 +795,188 @@ document.querySelectorAll(".work-item").forEach(card => {
     card.style.transform = "";
   });
 });
+
+/* ==========================
+   Hero Image Dino Easter Egg
+========================== */
+
+(function initHeroDinoEasterEgg() {
+  const heroVisual = document.querySelector('.hero-visual');
+  if (!heroVisual) return;
+
+  // Respect prefers-reduced-motion
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Create the overlay as a sibling of .hero-visual inside .hero-right,
+  // so dinos can visually escape beyond the card's overflow:hidden boundary.
+  const heroRight = heroVisual.closest('.hero-right') || heroVisual.parentElement;
+  if (!heroRight) return;
+  heroRight.style.position = 'relative';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'hero-dino-overlay';
+  // Position the overlay to exactly cover .hero-visual
+  overlay.style.cssText = `
+    position: absolute;
+    pointer-events: none;
+    z-index: 30;
+    overflow: visible;
+  `;
+  heroRight.appendChild(overlay);
+
+  // Sync overlay position with hero-visual on each click
+  function syncOverlay() {
+    const vr = heroVisual.getBoundingClientRect();
+    const pr = heroRight.getBoundingClientRect();
+    overlay.style.top = (vr.top - pr.top) + 'px';
+    overlay.style.left = (vr.left - pr.left) + 'px';
+    overlay.style.width = vr.width + 'px';
+    overlay.style.height = vr.height + 'px';
+  }
+
+  // Dino SVGs — 4 variants
+  const DINO_SVGS = {
+    trex: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+      <!-- T-Rex silhouette -->
+      <path d="M18 2c-1 0-2 .5-2.5 1.5L14 6H11l-1 2H8v2l2 1-1 3 2 1v3l-3 1v2l2 .5V22l-4 6h3l3-4 1 4h2v-5l2-1v-3h2l1-3-1-1 1-2h1V9h-2V7h-1V5.5C18.5 3.5 19 2 18 2z"/>
+    </svg>`,
+    veloci: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+      <!-- Velociraptor silhouette -->
+      <path d="M22 3c-1.5 0-3 1-3 2.5V8l-3 1-2-1H9L8 10l2 2-1 2 1 2v3l-4 7h3l2-3 2 3h2l-1-6 2-2h3l2-4-1-2 2-1V7h-2V5C20 3.5 21 3 22 3z"/>
+    </svg>`,
+    baby: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+      <!-- Baby dino silhouette -->
+      <circle cx="20" cy="7" r="3"/>
+      <path d="M18 10c-2 0-4 1-4 3l-1 5-3 8h3l2-4 2 4h2l-1-8 2-2v-3C19 11 19 10 18 10z"/>
+    </svg>`,
+    ptero: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+      <!-- Pterodactyl silhouette -->
+      <path d="M2 12l8 3 4-4 4 4 8-3-6 2-2 4-1 4h2l1-3 1 3h2l-1-5 2-2V12l-5 2-4-3-4 3L2 12z"/>
+    </svg>`,
+  };
+
+  const DINO_TYPES = Object.keys(DINO_SVGS);
+
+  // Dino colors — green & brown only
+  const DINO_COLORS = [
+    'rgba(56,120,40,0.92)',
+    'rgba(101,67,33,0.90)',
+    'rgba(80,160,60,0.88)',
+    'rgba(139,90,43,0.88)',
+    'rgba(34,100,24,0.90)',
+    'rgba(160,110,55,0.85)',
+    'rgba(60,140,50,0.92)',
+  ];
+
+  // Particle colors — green & brown only
+  const PARTICLE_COLORS = [
+    'rgba(56,120,40,0.95)',
+    'rgba(101,67,33,0.92)',
+    'rgba(80,160,60,0.90)',
+    'rgba(139,90,43,0.88)',
+  ];
+
+  let animating = false;
+
+  // Pre-load the click sound
+  const dinoSound = new Audio('assets/audio/audd.mp3');
+  dinoSound.preload = 'auto';
+  dinoSound.volume = 0.8;
+
+  heroVisual.addEventListener('click', function onDinoClick(e) {
+    if (animating) return;
+    if (prefersReducedMotion) return;
+    animating = true;
+
+    // Play audio (restart if already playing)
+    dinoSound.currentTime = 0;
+    dinoSound.play().catch(() => {}); // silently ignore autoplay policy errors
+
+    // Sync overlay bounds with current card position
+    syncOverlay();
+
+    // 1. Impact pop on the card
+    heroVisual.classList.remove('impact-pop');
+    void heroVisual.offsetWidth; // force reflow
+    heroVisual.classList.add('impact-pop');
+    setTimeout(() => heroVisual.classList.remove('impact-pop'), 460);
+
+    // Get visual center relative to overlay
+    const rect = heroVisual.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+
+    // 2. Spawn burst particles
+    const PARTICLE_COUNT = 14;
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const angle = (2 * Math.PI / PARTICLE_COUNT) * i + (Math.random() - 0.5) * 0.5;
+      const dist = 60 + Math.random() * 90;
+      const tx = Math.cos(angle) * dist;
+      const ty = Math.sin(angle) * dist;
+      const size = 4 + Math.random() * 7;
+      const dur = 0.45 + Math.random() * 0.3;
+      const delay = Math.random() * 0.08;
+      const color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+
+      const p = document.createElement('div');
+      p.className = 'hero-burst-particle';
+      p.style.cssText = `
+        --ptx: ${tx}px;
+        --pty: ${ty}px;
+        --ps: ${size}px;
+        --pdur: ${dur}s;
+        --pdelay: ${delay}s;
+        --pc: ${color};
+        left: ${cx}px;
+        top: ${cy}px;
+      `;
+      overlay.appendChild(p);
+      p.addEventListener('animationend', () => p.remove(), { once: true });
+    }
+
+    // 3. Spawn escaping dinos
+    const DINO_COUNT = 7;
+    const baseAngles = Array.from({ length: DINO_COUNT }, (_, i) =>
+      (2 * Math.PI / DINO_COUNT) * i
+    );
+
+    baseAngles.forEach((baseAngle, i) => {
+      const angle = baseAngle + (Math.random() - 0.5) * 0.7;
+      const dist = 130 + Math.random() * 110;
+      const tx = Math.cos(angle) * dist;
+      const ty = Math.sin(angle) * dist;
+      const size = 22 + Math.random() * 18;
+      const duration = 1.4 + Math.random() * 1.2;
+      const delay = 0.06 + i * 0.04 + Math.random() * 0.1;
+      const scale = 0.75 + Math.random() * 0.5;
+      const rot = (Math.random() - 0.5) * 40;
+      const type = DINO_TYPES[i % DINO_TYPES.length];
+      const color = DINO_COLORS[i % DINO_COLORS.length];
+
+      const dino = document.createElement('div');
+      dino.className = 'hero-escaping-dino';
+      dino.innerHTML = DINO_SVGS[type];
+      dino.style.cssText = `
+        --tx: ${tx}px;
+        --ty: ${ty}px;
+        --dino-size: ${size}px;
+        --duration: ${duration}s;
+        --delay: ${delay}s;
+        --dino-scale: ${scale};
+        --rot: ${rot}deg;
+        color: ${color};
+        left: ${cx}px;
+        top: ${cy}px;
+      `;
+
+      overlay.appendChild(dino);
+      dino.addEventListener('animationend', () => {
+        dino.remove();
+        // Only reset animating when last dino is removed
+        if (overlay.querySelectorAll('.hero-escaping-dino').length === 0) {
+          animating = false;
+        }
+      }, { once: true });
+    });
+  });
+})();
