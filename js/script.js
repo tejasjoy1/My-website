@@ -24,14 +24,28 @@ window.addEventListener("load", () => {
     return;
   }
   /* =====================================================
-   INITIAL BOOT SCREEN
+   INITIAL BOOT SCREEN (PROGRESS COUNTER)
 ===================================================== */
+  if (loader) {
+    const progressEl = document.getElementById("loader-progress");
+    const barFillEl = document.getElementById("loader-bar-fill");
+    let currentProgress = 0;
 
-if (loader) {
-    setTimeout(() => {
-        loader.classList.add("hide");
-    }, 1200);
-}
+    const progressInterval = setInterval(() => {
+      const increment = Math.floor(Math.random() * 16) + 10;
+      currentProgress = Math.min(currentProgress + increment, 100);
+
+      if (progressEl) progressEl.textContent = `${currentProgress}%`;
+      if (barFillEl) barFillEl.style.width = `${currentProgress}%`;
+
+      if (currentProgress >= 100) {
+        clearInterval(progressInterval);
+        setTimeout(() => {
+          loader.classList.add("hide");
+        }, 180);
+      }
+    }, 65);
+  }
   /* =====================================================
    LOADER ENTER CURSOR
 ===================================================== */
@@ -52,6 +66,11 @@ if (loaderCursor && finePointer) {
 
         mouseX = e.clientX;
         mouseY = e.clientY;
+
+        if (intro) {
+          intro.style.setProperty("--loader-mouse-x", `${mouseX}px`);
+          intro.style.setProperty("--loader-mouse-y", `${mouseY}px`);
+        }
 
         loaderCursor.style.left = `${mouseX}px`;
         loaderCursor.style.top = `${mouseY}px`;
@@ -144,104 +163,179 @@ function loaderParallaxLoop() {
 }
   /* Hide actual portfolio initially */
   site.style.opacity = "0";
+  site.style.transform = "scale(0.985)";
+  site.style.transition = "opacity 0.6s ease, transform 0.6s ease";
 
   /* =====================================================
-     ENTER PORTFOLIO
+     ENTER PORTFOLIO (GSAP 3 CINEMATIC TIMELINE)
   ===================================================== */
   function enterPortfolio() {
     if (portfolioStarted) return;
     portfolioStarted = true;
-const music = document.getElementById("portfolio-music");
 
-if (music) {
-    music.volume = 0;
+    const music = document.getElementById("portfolio-music");
+    const lightFlash = document.querySelector(".loader-light-flash");
+    const dust = document.querySelector(".loader-dust");
+    const coffeeSteam = document.querySelector(".coffee-steam");
+    const enterPrompt = document.querySelector(".loader-enter-prompt");
+    const enterCursor = document.querySelector(".loader-enter-cursor");
+    const sunlight = document.querySelector(".loader-sunlight");
+    const sunbeams = document.querySelector(".window-sunbeams");
+    const topMeta = document.querySelectorAll(".intro-top, .intro-bottom");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    music.play().then(() => {
-        let volume = 0;
-
-        const fadeIn = setInterval(() => {
-            volume += 0.01;
+    if (music) {
+      music.volume = 0;
+      music.play().then(() => {
+        if (window.gsap) {
+          gsap.to(music, { volume: 0.18, duration: 2.0, ease: "power1.out" });
+        } else {
+          let volume = 0;
+          const fadeIn = setInterval(() => {
+            volume += 0.02;
             music.volume = Math.min(volume, 0.18);
+            if (volume >= 0.18) clearInterval(fadeIn);
+          }, 80);
+        }
+      }).catch(() => {
+        console.log("Audio playback was blocked or pending user interaction.");
+      });
+    }
 
-            if (volume >= 0.18) {
-                clearInterval(fadeIn);
-            }
-        }, 80);
-    }).catch(() => {
-        console.log("Audio playback was blocked.");
-    });
-}
+    console.log("ENTER PORTFOLIO - Launching GSAP Cinematic Transition");
 
-    console.log("ENTER PORTFOLIO");
+    /* Disable further interactions */
+    intro.style.pointerEvents = "none";
+    intro.classList.add("entering");
 
-/* Disable further clicks */
-intro.style.pointerEvents = "none";
-
-/* Release the inline parallax transform */
-image.style.transform = "";
-image.style.filter = "";
-
-/* Start cinematic zoom */
-intro.classList.add("entering");
-
-    /* Reveal real website */
-    setTimeout(() => {
+    const finishTransition = () => {
+      if (intro && intro.parentNode) {
+        intro.remove();
+      }
       site.style.opacity = "1";
-    }, 1300);
+      site.style.transform = "none";
 
-    /* Fade intro */
-    setTimeout(() => {
-      intro.classList.add("hidden");
-    }, 1450);
-
-    /* Remove intro */
-    setTimeout(() => {
-      intro.remove();
-
-      /* Start existing website */
       if (typeof initAll === "function") {
         initAll();
       }
       console.log("PORTFOLIO READY");
-    }, 1900);
+    };
+
+    if (window.gsap && !reducedMotion) {
+      const tl = gsap.timeline({
+        onComplete: finishTransition
+      });
+
+      // 1. Stagger UI overlay exit (prompt, cursor, dust, coffee steam, meta)
+      tl.to([enterPrompt, enterCursor, sunlight, sunbeams, coffeeSteam, topMeta], {
+        opacity: 0,
+        scale: 0.92,
+        y: -12,
+        duration: 0.35,
+        stagger: 0.04,
+        ease: "power2.in"
+      }, 0);
+
+      if (dust) {
+        tl.to(dust, { opacity: 0, duration: 0.4, ease: "power1.out" }, 0);
+      }
+
+      // 2. Smooth exponential camera zoom into workspace screen
+      tl.to(image, {
+        scale: 2.45,
+        duration: 1.15,
+        ease: "expo.inOut",
+        transformOrigin: "52% 54%"
+      }, 0.05);
+
+      // 3. Focal depth-of-field lens blur
+      tl.to(image, {
+        filter: "brightness(1.1) blur(12px)",
+        duration: 0.5,
+        ease: "power2.in"
+      }, 0.6);
+
+      // 4. Light bloom flare burst
+      if (lightFlash) {
+        tl.to(lightFlash, {
+          opacity: 0.9,
+          duration: 0.45,
+          ease: "sine.in"
+        }, 0.35)
+        .to(lightFlash, {
+          opacity: 0,
+          duration: 0.45,
+          ease: "sine.out"
+        }, 0.75);
+      }
+
+      // 5. Reveal main portfolio site smoothly
+      tl.to(site, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.6,
+        ease: "power2.out"
+      }, 0.65);
+
+      // 6. Fade intro overlay
+      tl.to(intro, {
+        opacity: 0,
+        duration: 0.45,
+        ease: "power2.inOut"
+      }, 0.75);
+
+    } else {
+      // Accessible / Reduced motion fallback
+      site.style.opacity = "1";
+      site.style.transform = "none";
+      intro.classList.add("hidden");
+      setTimeout(finishTransition, 850);
+    }
   }
 
   /* =====================================================
-     CLICK ANYWHERE ON INTRO
+     CLICK LAPTOP SCREEN ONLY TO ENTER
   ===================================================== */
-  intro.addEventListener("click", enterPortfolio);
+  const laptopHotspot = document.getElementById("laptop-screen-hotspot");
 
-  /* =====================================================
-     TOUCH / MOBILE
-  ===================================================== */
-  intro.addEventListener("touchend", (event) => {
-    event.preventDefault();
-    enterPortfolio();
-  }, { passive: false });
-
-  /* =====================================================
-     KEYBOARD ACCESSIBILITY
-  ===================================================== */
-  intro.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
+  if (laptopHotspot) {
+    laptopHotspot.addEventListener("click", (e) => {
+      e.stopPropagation();
       enterPortfolio();
-    }
-  });
+    });
 
-  /* =====================================================
-     ADDITIONAL TRIGGERS (Desktop / Fallback)
-  ===================================================== */
+    laptopHotspot.addEventListener("touchend", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      enterPortfolio();
+    }, { passive: false });
+
+    laptopHotspot.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        enterPortfolio();
+      }
+    });
+  }
+
   if (laptop) {
-    laptop.addEventListener("click", enterPortfolio);
+    laptop.addEventListener("click", (e) => {
+      e.stopPropagation();
+      enterPortfolio();
+    });
     laptop.addEventListener("touchend", (e) => {
       e.preventDefault();
+      e.stopPropagation();
       enterPortfolio();
     }, { passive: false });
   }
 
   if (fallback) {
-    fallback.addEventListener("click", enterPortfolio);
+    fallback.addEventListener("click", (e) => {
+      e.stopPropagation();
+      enterPortfolio();
+    });
   }
 });
 

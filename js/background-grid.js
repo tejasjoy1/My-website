@@ -20,6 +20,38 @@
     glowLayer.className = 'background-grid-glow';
     grid.appendChild(glowLayer);
 
+    // Inject Dinosaur Walkers on Graph Grid Lines
+    const dinoContainer = document.createElement('div');
+    dinoContainer.className = 'grid-dino-container';
+    
+    const dinoSvgPath = `<path d="M13 2h7v2h-2v2h3v5h-2v-1h-2v3h1v2h-2v1h-1v-1h-1v2h-1v2h1v1h-2v-1h-1v1h-2v-3h1v-2h-1v-1h-1v-2H9V9H8V8H7V6H6V5H5V3h2v2h2V3h2V2z"/>`;
+    
+    dinoContainer.innerHTML = `
+      <div class="grid-dino grid-dino-1" title="Roar! 🦖" data-cursor="Roar!">
+        <svg viewBox="0 0 24 24" class="dino-body" fill="currentColor">${dinoSvgPath}</svg>
+      </div>
+      <div class="grid-dino grid-dino-2" title="Baby Dino 🦖" data-cursor="Baby Dino">
+        <svg viewBox="0 0 24 24" class="dino-body" fill="currentColor">${dinoSvgPath}</svg>
+      </div>
+      <div class="grid-dino grid-dino-3" title="Roar! 🦖" data-cursor="Roar!">
+        <svg viewBox="0 0 24 24" class="dino-body" fill="currentColor">${dinoSvgPath}</svg>
+      </div>
+      <div class="grid-dino grid-dino-4" title="Roar! REX" data-cursor="Roar!">
+        <svg viewBox="0 0 24 24" class="dino-body" fill="currentColor">${dinoSvgPath}</svg>
+      </div>
+    `;
+    grid.appendChild(dinoContainer);
+
+    // Add click jump interaction
+    dinoContainer.querySelectorAll('.grid-dino').forEach((dino) => {
+      dino.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dino.classList.remove('jump');
+        void dino.offsetWidth;
+        dino.classList.add('jump');
+      });
+    });
+
     // Configuration
     const GRID_INSET = 150;    // Matches the -150px inset in CSS
     const PAN_DISTANCE = 25;   // Max pixel movement for parallax

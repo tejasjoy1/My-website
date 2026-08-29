@@ -163,4 +163,112 @@ body.light-theme, [data-theme="light"] {
   .background-grid-glow {
     display: none !important; 
   }
+  .grid-dino {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   GRAPH GRID DINOSAURS (WALKING ON HOME PAGE GRAPH GRID)
+========================================================= */
+
+.grid-dino-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.grid-dino {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: var(--bg-grid-glow-main, rgba(255, 255, 255, 0.45));
+  opacity: 0.7;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, left;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.grid-dino:hover {
+  opacity: 1;
+  color: var(--accent, #6d5cff);
+}
+
+.grid-dino.jump {
+  animation: dinoJump 0.55s ease-out !important;
+}
+
+@keyframes dinoJump {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-38px) rotate(-15deg) scale(1.25); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Leg step walking motion */
+.grid-dino .dino-body {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: dinoWalkLegs 0.32s steps(2) infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes dinoWalkLegs {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+
+/* Dino 1: Adult T-Rex walking right on 240px grid line */
+.grid-dino-1 {
+  top: 216px;
+  animation: dinoWalkRight 26s linear infinite;
+}
+
+/* Dino 2: Baby T-Rex following right behind */
+.grid-dino-2 {
+  top: 222px;
+  width: 16px;
+  height: 16px;
+  animation: dinoWalkRight 26s linear infinite -2.4s;
+}
+
+/* Dino 3: T-Rex walking left on 480px grid line */
+.grid-dino-3 {
+  top: 456px;
+  animation: dinoWalkLeft 32s linear infinite -8s;
+}
+
+/* Dino 4: T-Rex walking right on 720px grid line */
+.grid-dino-4 {
+  top: 696px;
+  animation: dinoWalkRight 38s linear infinite -15s;
+}
+
+@keyframes dinoWalkRight {
+  0% {
+    left: -50px;
+    transform: scaleX(1);
+  }
+  100% {
+    left: calc(100vw + 150px);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dinoWalkLeft {
+  0% {
+    left: calc(100vw + 150px);
+    transform: scaleX(-1);
+  }
+  100% {
+    left: -50px;
+    transform: scaleX(-1);
+  }
 }
