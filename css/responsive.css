@@ -1,0 +1,169 @@
+/* ==========================================================================
+   RESPONSIVE OPTIMIZATIONS (Append to the bottom of your CSS)
+   ========================================================================== */
+
+/* 1. Global Overflow & Media Protection */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+img, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 2. TABLET SCREENS (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  /* Scale down global structural padding */
+  .hero {
+    padding: 3.5rem 2rem 2.5rem;
+  }
+  
+  .sec-head, 
+  .role-strip, 
+  .about-left, 
+  .about-right, 
+  .contact-left, 
+  .contact-right, 
+  footer, 
+  .glyph-bar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* 3. MOBILE SCREENS (Below 768px) */
+@media screen and (max-width: 767px) {
+  /* Container Padding */
+  .hero {
+    padding: 3rem 1.25rem 2rem;
+  }
+  
+  .sec-head, 
+  .role-strip, 
+  .about-left, 
+  .about-right, 
+  .contact-left, 
+  .contact-right, 
+  footer, 
+  .glyph-bar {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  /* Hero Section Safeties */
+  .hero-title, 
+  .sec-heading {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+  
+  .hero-right {
+    width: 100%;
+    max-width: 380px; /* Overrides the fixed 380px that causes overflow */
+    margin: 0 auto;
+  }
+  
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    max-width: 100%;
+  }
+
+  /* Services Grid Sizing */
+  .svc {
+    padding: 2rem 1.25rem;
+  }
+
+  /* Work Items Refinement */
+  .work-item {
+    padding: 1.5rem 1.25rem;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+  
+  .work-num {
+    min-width: 50px;
+    font-size: var(--fs-xl);
+  }
+  
+  .work-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Accessible Touch Targets (Min 44x44) */
+  .nav-burger, 
+  .theme-toggle, 
+  .nav-cta, 
+  .project-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .theme-toggle {
+    width: 44px;
+  }
+
+  /* Adjust navigation drawer for mobile viewport */
+  .mobile-menu {
+    width: min(85vw, 300px);
+    padding: 5rem 1.5rem 2rem;
+  }
+}
+
+/* 4. SMALL MOBILE SCREENS (Below 480px) */
+@media screen and (max-width: 479px) {
+  /* Maximize space on tiny devices */
+  .hero {
+    padding: 2.5rem 1rem 1.5rem;
+  }
+  
+  .sec-head, 
+  .role-strip, 
+  .about-left, 
+  .about-right, 
+  .contact-left, 
+  .contact-right, 
+  footer, 
+  .glyph-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Stack work items vertically */
+  .work-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .work-num {
+    margin-bottom: 0;
+  }
+  
+  .work-item .work-arrow {
+    align-self: flex-end;
+    margin-top: -3rem; /* Pull arrow up next to title logically */
+  }
+
+  /* Make hero CTA full width */
+  .hero-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Stack contact and about containers completely */
+  .about-right, 
+  .contact-right {
+    padding: 2rem 1rem;
+  }
+}
