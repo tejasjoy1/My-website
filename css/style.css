@@ -185,7 +185,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: radial-gradient(var(--grain-dot) 1px, transparent 1px);
   background-size: 18px 18px;
   transition: background-color var(--transition-normal), color var(--transition-normal);
@@ -1207,6 +1207,10 @@ html[data-theme="light"] .theme-toggle .icon-moon {
 /* ==========================================================================
    SECTION HEADINGS & CONTENT BLOCKS
    ========================================================================== */
+
+.sec-head, section[id] {
+  scroll-margin-top: 5.5rem;
+}
 
 .sec-head {
   display: flex;
@@ -3049,3 +3053,173 @@ footer {
 #portfolio-intro.entering #portfolio-loading-image {
     animation: none;
 }
+
+/* ==========================================================================
+   EASTER EGG TERMINAL  — sudo hire-tejas
+   ========================================================================== */
+
+/* Backdrop */
+#hire-terminal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-drawer) + 50);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out-smooth);
+}
+#hire-terminal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Terminal window */
+#hire-terminal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: calc(var(--z-drawer) + 51);
+  transform: translate(-50%, -46%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out-smooth), transform 0.4s var(--ease-out-smooth);
+  width: min(560px, 92vw);
+  background: var(--neutral-900);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+#hire-terminal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Title bar */
+.ht-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ht-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.ht-dot.red   { background: #ff5f57; }
+.ht-dot.amber { background: #febc2e; }
+.ht-dot.green { background: #28c840; }
+.ht-title {
+  flex: 1; text-align: center;
+  font-size: var(--fs-xs); color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-left: -30px;
+}
+.ht-close {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: none; border-radius: var(--radius-sm);
+  color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1;
+  transition: border-color 0.2s, color 0.2s; flex-shrink: 0;
+}
+.ht-close:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Body */
+.ht-body { padding: 24px 22px 26px; min-height: 220px; }
+
+.ht-prompt { color: var(--accent); font-size: var(--fs-sm); user-select: none; }
+
+.ht-line {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: var(--fs-sm); color: var(--neutral-300);
+  line-height: 1.75; opacity: 0; transition: opacity 0.2s; min-height: 1.75em;
+}
+.ht-line.visible  { opacity: 1; }
+.ht-line.command-line { color: var(--ink); margin-bottom: 10px; }
+.ht-line.blank    { height: 0.5em; min-height: 0; }
+
+.ht-cursor {
+  display: inline-block; width: 7px; height: 0.9em;
+  background: var(--accent); vertical-align: -1px;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+/* Progress bars */
+.ht-bar-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-sm); color: var(--neutral-300);
+  opacity: 0; transition: opacity 0.2s; margin: 2px 0;
+}
+.ht-bar-row.visible { opacity: 1; }
+.ht-bar-label { width: 160px; flex-shrink: 0; white-space: nowrap; }
+.ht-bar-track {
+  flex: 1; height: 5px;
+  background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+}
+.ht-bar-fill {
+  height: 100%; width: 0%;
+  background: var(--accent); border-radius: 3px;
+  box-shadow: 0 0 8px rgba(var(--color-accent-raw), 0.5);
+  transition: width 0.85s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ht-bar-pct {
+  width: 36px; text-align: right;
+  font-size: var(--fs-xs); color: var(--accent);
+}
+
+/* ACCESS GRANTED with glitch reveal */
+.ht-line.granted {
+  color: #4ade80; font-size: var(--fs-base);
+  font-weight: 600; letter-spacing: 0.08em; margin-top: 10px;
+}
+.ht-line.granted.glitch { animation: htGlitch 0.6s ease forwards; }
+
+@keyframes htGlitch {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+  15%  { opacity: 1; clip-path: inset(0 0 75% 0);  transform: translateX(-3px); filter: hue-rotate(40deg); }
+  35%  { clip-path: inset(0 0 35% 0);               transform: translateX(3px);  filter: hue-rotate(-20deg); }
+  55%  { clip-path: inset(0 0 0% 0);                transform: translateX(-2px); filter: none; }
+  70%  { clip-path: inset(18% 0 0 0);               transform: translateX(1px); }
+  85%  { clip-path: inset(0 0 0 0);                 transform: translateX(-1px); }
+  100% { clip-path: inset(0 0 0 0);                 transform: translateX(0); opacity: 1; }
+}
+
+/* Final message */
+.ht-final {
+  margin-top: 18px; padding: 16px 18px;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.4s var(--ease-out-smooth), transform 0.4s var(--ease-out-smooth);
+}
+.ht-final.visible { opacity: 1; transform: translateY(0); }
+.ht-final-msg {
+  font-size: var(--fs-sm); color: var(--neutral-200);
+  margin-bottom: 14px; line-height: 1.7;
+}
+
+.ht-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--ink); border-radius: var(--radius-sm);
+  background: none; color: var(--ink);
+  font-family: var(--font-mono); font-size: var(--fs-xs);
+  letter-spacing: 0.07em; text-transform: uppercase;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.ht-cta:hover {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--color-white); transform: translateY(-2px);
+}
+
+/* Improved loader bar */
+.loader-bar-fill {
+  transition: width 0.12s linear;
+  background: linear-gradient(90deg, var(--accent), #ff8c7a);
+}
+

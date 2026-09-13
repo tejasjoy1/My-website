@@ -241,10 +241,16 @@
   </div>
 </div>
 
+<section id="work" class="work-section">
 <div class="sec-head reveal"><span class="sec-heading">Selected <em>work</em></span><span class="sec-label">01 — 03</span></div>
 <div>
-  <div class="work-item reveal" data-idx="0" tabindex="0" data-cursor="Open">
-    <div class="work-num">01</div>
+<div class="work-item reveal"
+     data-idx="0"
+     tabindex="0"
+     data-cursor="Open"
+     data-preview-image="assets/images/timetoprint.png"
+     data-preview-href="https://tejasjoy1.github.io/TimeToPrint/">
+         <div class="work-num">01</div>
     <div class="work-main">
       <h3>Timetoprint</h3>
       <div class="work-tags"><span class="tag">Active build</span><span class="tag">Development</span></div>
@@ -252,8 +258,12 @@
     </div>
     <div class="work-arrow">+</div>
   </div>
-  <div class="work-item reveal stagger-1" data-idx="1" tabindex="0" data-cursor="Open">
-    <div class="work-num">02</div>
+<div class="work-item reveal stagger-1"
+     data-idx="1"
+     tabindex="0"
+     data-cursor="Open"
+     data-preview-image="assets/images/bruteforce.png">
+         <div class="work-num">02</div>
     <div class="work-main">
       <h3>Brute Force Password Cracker</h3>
       <div class="work-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Security</span></div>
@@ -261,8 +271,12 @@
     </div>
     <div class="work-arrow">+</div>
   </div>
-  <div class="work-item reveal stagger-2" data-idx="2" tabindex="0" data-cursor="Open">
-    <div class="work-num">03</div>
+<div class="work-item reveal stagger-2"
+     data-idx="2"
+     tabindex="0"
+     data-cursor="Open"
+     data-preview-image="assets/images/crop-management.png">
+         <div class="work-num">03</div>
     <div class="work-main">
       <h3>Crop Management System</h3>
       <div class="work-tags"><span class="tag">Backend</span><span class="tag">Database Design</span><span class="tag">UI/UX</span></div>
@@ -271,6 +285,7 @@
     <div class="work-arrow">+</div>
   </div>
 </div>
+</section>
 
 <div class="sec-head reveal" id="experience"><span class="sec-heading">Experience</span><span class="sec-label">Internship</span></div>
 <div>
@@ -343,6 +358,30 @@
 </div>
 
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- =========================================
+     EASTER EGG TERMINAL — sudo hire-tejas
+     Hidden; triggered by keyboard sequence
+========================================= -->
+<div id="hire-terminal-backdrop" aria-hidden="true"></div>
+<div
+  id="hire-terminal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Hire Tejas Terminal"
+  aria-hidden="true"
+>
+  <div class="ht-titlebar">
+    <span class="ht-dot red"   aria-hidden="true"></span>
+    <span class="ht-dot amber" aria-hidden="true"></span>
+    <span class="ht-dot green" aria-hidden="true"></span>
+    <span class="ht-title">bash — 80×24</span>
+    <button class="ht-close" id="ht-close-btn" aria-label="Close terminal">✕</button>
+  </div>
+  <div class="ht-body" id="ht-body">
+    <!-- Content injected by JS -->
+  </div>
+</div>
 
 <script src="js/script.js"></script>
 <script src="js/scroll-animation.js"></script>

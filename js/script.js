@@ -213,7 +213,11 @@ function loaderParallaxLoop() {
         intro.remove();
       }
       site.style.opacity = "1";
-      site.style.transform = "none";
+      site.style.transform = "";
+      site.style.removeProperty("transform");
+      if (window.gsap) {
+        gsap.set(site, { clearProps: "transform,scale" });
+      }
 
       if (typeof initAll === "function") {
         initAll();
@@ -274,7 +278,8 @@ function loaderParallaxLoop() {
         opacity: 1,
         scale: 1,
         duration: 0.6,
-        ease: "power2.out"
+        ease: "power2.out",
+        clearProps: "transform,scale"
       }, 0.65);
 
       // 6. Fade intro overlay
@@ -287,7 +292,8 @@ function loaderParallaxLoop() {
     } else {
       // Accessible / Reduced motion fallback
       site.style.opacity = "1";
-      site.style.transform = "none";
+      site.style.transform = "";
+      site.style.removeProperty("transform");
       intro.classList.add("hidden");
       setTimeout(finishTransition, 850);
     }
@@ -344,6 +350,9 @@ function loaderParallaxLoop() {
 ========================================================= */
 
 function initAll() {
+  if (typeof window.initPinnedSidebar === 'function') {
+    window.initPinnedSidebar();
+  }
   buildMarquee();
   buildGlyphBar();
   initReveal();
@@ -978,5 +987,226 @@ document.querySelectorAll(".work-item").forEach(card => {
         }
       }, { once: true });
     });
+  });
+})();
+
+/* =========================================================
+   EASTER EGG TERMINAL — sudo hire-tejas
+   Listens globally for the exact command typed anywhere on
+   the page (no input focused), then runs the sequence.
+========================================================= */
+(function initHireTerminal() {
+  const TRIGGER = 'sudo hire-tejas';
+  let buffer = '';
+  let isOpen = false;
+  let isRunning = false;
+
+  const backdrop  = document.getElementById('hire-terminal-backdrop');
+  const terminal  = document.getElementById('hire-terminal');
+  const body      = document.getElementById('ht-body');
+  const closeBtn  = document.getElementById('ht-close-btn');
+
+  if (!backdrop || !terminal || !body || !closeBtn) return;
+
+  /* --- Utility: delay helper --- */
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+
+  /* --- Append a generic text line --- */
+  function addLine(text, classes = '') {
+    const el = document.createElement('div');
+    el.className = 'ht-line' + (classes ? ' ' + classes : '');
+    el.textContent = text;
+    body.appendChild(el);
+    // Trigger reflow so transition fires
+    void el.offsetWidth;
+    el.classList.add('visible');
+    return el;
+  }
+
+  /* --- Typewriter effect for the command line --- */
+  async function typeCommand(text) {
+    const el = document.createElement('div');
+    el.className = 'ht-line command-line';
+    // Prompt prefix
+    const prompt = document.createElement('span');
+    prompt.className = 'ht-prompt';
+    prompt.textContent = '~ $';
+    el.appendChild(prompt);
+    // Typed text span
+    const typed = document.createElement('span');
+    typed.style.marginLeft = '6px';
+    // Cursor
+    const cursor = document.createElement('span');
+    cursor.className = 'ht-cursor';
+    el.appendChild(typed);
+    el.appendChild(cursor);
+    body.appendChild(el);
+    void el.offsetWidth;
+    el.classList.add('visible');
+
+    // Type character by character
+    for (let i = 0; i <= text.length; i++) {
+      typed.textContent = text.slice(0, i);
+      await wait(42 + Math.random() * 30);
+    }
+    // Remove cursor blink once done
+    cursor.style.animation = 'none';
+    cursor.style.opacity = '0';
+    await wait(260);
+  }
+
+  /* --- Build and animate a progress bar row --- */
+  async function addProgressBar(label) {
+    const row = document.createElement('div');
+    row.className = 'ht-bar-row';
+    row.innerHTML = `
+      <span class="ht-bar-label">${label}</span>
+      <div class="ht-bar-track"><div class="ht-bar-fill"></div></div>
+      <span class="ht-bar-pct">0%</span>
+    `;
+    body.appendChild(row);
+    void row.offsetWidth;
+    row.classList.add('visible');
+
+    const fill = row.querySelector('.ht-bar-fill');
+    const pct  = row.querySelector('.ht-bar-pct');
+
+    await wait(80);
+    fill.style.width = '100%';
+
+    // Animate percentage counter
+    let count = 0;
+    const step = () => {
+      count = Math.min(count + 4, 100);
+      pct.textContent = count + '%';
+      if (count < 100) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    await wait(950); // wait for bar transition
+  }
+
+  /* --- Main animation sequence --- */
+  async function runSequence() {
+    isRunning = true;
+    body.innerHTML = '';
+
+    // 1. Type the command
+    await typeCommand('sudo hire-tejas');
+    await wait(300);
+
+    // 2. "Request received..."
+    addLine('Request received...');
+    await wait(520);
+
+    // blank gap
+    const blank = document.createElement('div');
+    blank.className = 'ht-line blank visible';
+    body.appendChild(blank);
+    await wait(200);
+
+    // 3. Three progress bars staggered
+    await addProgressBar('Checking portfolio');
+    await wait(180);
+    await addProgressBar('Checking creativity');
+    await wait(180);
+    await addProgressBar('Checking availability');
+    await wait(320);
+
+    // blank gap
+    const blank2 = blank.cloneNode();
+    body.appendChild(blank2);
+
+    // 4. ACCESS GRANTED with glitch
+    const granted = addLine('ACCESS GRANTED ✓', 'granted');
+    await wait(80);
+    granted.classList.add('glitch');
+    await wait(820);
+
+    // 5. Final message card
+    const card = document.createElement('div');
+    card.className = 'ht-final';
+    card.innerHTML = `
+      <p class="ht-final-msg">You're officially on the shortlist. ;)</p>
+      <a href="#contact" class="ht-cta" id="ht-cta-link">LET'S TALK ↗</a>
+    `;
+    body.appendChild(card);
+    void card.offsetWidth;
+    card.classList.add('visible');
+
+    // Smooth scroll to contact when CTA clicked
+    const ctaLink = card.querySelector('#ht-cta-link');
+    if (ctaLink) {
+      ctaLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeTerminal();
+        setTimeout(() => {
+          const target = document.querySelector('#contact');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 400);
+      });
+    }
+
+    isRunning = false;
+  }
+
+  /* --- Open terminal --- */
+  function openTerminal() {
+    if (isOpen) return;
+    isOpen = true;
+    terminal.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('active');
+    terminal.classList.add('active');
+    // Focus the close button for a11y
+    setTimeout(() => closeBtn.focus(), 420);
+    runSequence();
+  }
+
+  /* --- Close / reset terminal --- */
+  function closeTerminal() {
+    if (!isOpen) return;
+    isOpen = false;
+    isRunning = false;
+    backdrop.classList.remove('active');
+    terminal.classList.remove('active');
+    terminal.setAttribute('aria-hidden', 'true');
+    // Clear body after transition
+    setTimeout(() => { body.innerHTML = ''; }, 420);
+  }
+
+  /* --- Close triggers --- */
+  closeBtn.addEventListener('click', closeTerminal);
+  backdrop.addEventListener('click', closeTerminal);
+  document.addEventListener('keydown', (e) => {
+    if (isOpen && e.key === 'Escape') closeTerminal();
+  });
+
+  /* --- Global keystroke buffer — only fire outside inputs --- */
+  document.addEventListener('keydown', (e) => {
+    // Ignore when typing in inputs / textareas / contenteditable
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    const isEditable = document.activeElement
+      && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+        || document.activeElement.isContentEditable);
+    if (isEditable) return;
+
+    // Build buffer, keep only as long as the trigger
+    if (e.key.length === 1) {
+      buffer += e.key;
+      if (buffer.length > TRIGGER.length) {
+        buffer = buffer.slice(buffer.length - TRIGGER.length);
+      }
+    } else if (e.key === 'Backspace') {
+      buffer = buffer.slice(0, -1);
+    } else if (e.key === ' ') {
+      buffer += ' ';
+      if (buffer.length > TRIGGER.length) {
+        buffer = buffer.slice(buffer.length - TRIGGER.length);
+      }
+    }
+
+    if (buffer === TRIGGER) {
+      buffer = '';
+      if (!isOpen && !isRunning) openTerminal();
+    }
   });
 })();

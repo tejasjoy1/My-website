@@ -80,7 +80,8 @@ function initPinnedSidebar() {
     return { eyebrow: 'Case study', title, sub, image, href, ctaLabel };
   }
 
-  const workItems = Array.from(workSection.querySelectorAll('.work-item'));
+  const foundItems = workSection.querySelectorAll('.work-item');
+  const workItems = Array.from(foundItems.length > 0 ? foundItems : document.querySelectorAll('.work-item'));
   let activeItem = null;
 
   const itemObserver = new IntersectionObserver((entries) => {
@@ -165,5 +166,6 @@ function initWordReveal() {
   });
 }
 
+window.initPinnedSidebar = initPinnedSidebar;
 initPinnedSidebar();
 initWordReveal();
