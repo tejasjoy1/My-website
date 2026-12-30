@@ -584,101 +584,237 @@ function initToTop() {
   }, { passive: true });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
-
 function splitToChars(el) {
   const walker = (node) => {
-    node.childNodes.forEach(child => {
-      if (child.nodeType === 3) {
+    const children = Array.from(node.childNodes);
+
+    children.forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+
+        let text = child.textContent;
+
+        // Ignore whitespace-only HTML formatting nodes.
+        if (!text.trim()) {
+          child.remove();
+          return;
+        }
+
+        // Remove indentation caused by multiline HTML.
+        text = text
+          .replace(/^\s*\r?\n[ \t]*/, '')
+          .replace(/[ \t]*\r?\n\s*$/, '');
+
+        if (!text) {
+          child.remove();
+          return;
+        }
+
         const frag = document.createDocumentFragment();
-        child.textContent.split('').forEach(ch => {
-          const s = document.createElement('span');
-          s.className = 'ch' + (ch === ' ' ? ' sp' : '');
-          s.textContent = ch === ' ' ? '\u00A0' : ch;
-          frag.appendChild(s);
+
+        [...text].forEach(ch => {
+          const span = document.createElement('span');
+
+          span.className = 'ch' + (ch === ' ' ? ' sp' : '');
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+
+          frag.appendChild(span);
         });
+
         child.replaceWith(frag);
-      } else if (child.nodeType === 1) {
+
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
         walker(child);
       }
     });
   };
+
   walker(el);
 }
-
 function initRepelText() {
-  const isFinePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const targets = [document.getElementById('repelTitle'), document.getElementById('repelRole')].filter(Boolean);
-  targets.forEach(t => splitToChars(t));
-  if (!isFinePointer) return;
+  const isFinePointer = window.matchMedia(
+    '(hover:hover) and (pointer:fine)'
+  ).matches;
 
-  const chars = [];
-  targets.forEach(t => {
-    t.querySelectorAll('.ch').forEach(c => chars.push({ el: c, cx: 0, cy: 0 }));
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (!isFinePointer || prefersReducedMotion) return;
+
+  const targets = [
+    document.getElementById('repelTitle'),
+    document.getElementById('repelRole')
+  ].filter(Boolean);
+
+  if (!targets.length) return;
+
+  // Split text into individual characters only once.
+  targets.forEach(target => {
+    if (target.dataset.repelReady === 'true') return;
+
+    splitToChars(target);
+    target.dataset.repelReady = 'true';
   });
 
-  const RADIUS = 90;
-  const STRENGTH = 22;
-  let active = false;
+  const chars = targets.flatMap(target =>
+    [...target.querySelectorAll('.ch')].map(el => ({
+      el,
+      x: 0,
+      y: 0
+    }))
+  );
 
-  function measure() {
-    chars.forEach(c => {
-      const r = c.el.getBoundingClientRect();
-      c.cx = r.left + r.width / 2;
-      c.cy = r.top + r.height / 2;
+  if (!chars.length) return;
+
+  // Effect settings
+  const RADIUS = 150;
+  const MAX_PUSH = 22;
+  const MAX_ROTATION = 6;
+
+  let pointerX = -9999;
+  let pointerY = -9999;
+
+  let frameQueued = false;
+  let measureQueued = false;
+  let active = true;
+
+  // Record the original position of each character.
+  function measureHomes() {
+    chars.forEach(({ el }) => {
+      el.style.transition = 'none';
+      el.style.transform = 'none';
+    });
+
+    chars.forEach(char => {
+      const rect = char.el.getBoundingClientRect();
+
+      char.x = rect.left + rect.width / 2;
+      char.y = rect.top + rect.height / 2;
+    });
+
+    chars.forEach(({ el }) => {
+      el.style.removeProperty('transform');
+      el.style.removeProperty('transition');
     });
   }
-  measure();
 
-  let measureQueued = false;
+  // Move each character away from the cursor.
+  function applyScatter() {
+    frameQueued = false;
+
+    chars.forEach(({ el, x, y }, index) => {
+      const dx = x - pointerX;
+      const dy = y - pointerY;
+
+      const distance = Math.hypot(dx, dy);
+
+      if (distance >= RADIUS) {
+        el.style.transform =
+          'translate3d(0, 0, 0) rotate(0deg)';
+        return;
+      }
+
+      const intensity = 1 - distance / RADIUS;
+
+      const force =
+        Math.pow(intensity, 1.35) * MAX_PUSH;
+
+      const angle = Math.atan2(dy, dx);
+
+      const pushX = Math.cos(angle) * force;
+      const pushY = Math.sin(angle) * force;
+
+      const direction = index % 2 === 0 ? 1 : -1;
+
+      const rotation =
+        direction * intensity * MAX_ROTATION;
+
+      el.style.transform =
+        `translate3d(${pushX.toFixed(1)}px, ${pushY.toFixed(1)}px, 0) rotate(${rotation.toFixed(1)}deg)`;
+    });
+  }
+
+  // Limit updates to one per animation frame.
+  function scheduleScatter(x, y) {
+    pointerX = x;
+    pointerY = y;
+
+    if (frameQueued) return;
+
+    frameQueued = true;
+    requestAnimationFrame(applyScatter);
+  }
+
+  // Recalculate positions when the layout changes.
   function queueMeasure() {
     if (measureQueued) return;
+
     measureQueued = true;
-    requestAnimationFrame(() => { measure(); measureQueued = false; });
-  }
-  
-  window.addEventListener('resize', queueMeasure, { passive: true });
-  window.addEventListener('scroll', queueMeasure, { passive: true });
 
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      active = entries.some(e => e.isIntersecting);
+    requestAnimationFrame(() => {
+      measureHomes();
+      measureQueued = false;
+
+      scheduleScatter(
+        active ? pointerX : -9999,
+        active ? pointerY : -9999
+      );
     });
-    targets.forEach(t => io.observe(t));
-  } else {
-    active = true; 
   }
 
-  function applyRepel(mouseX, mouseY) {
-    chars.forEach(({ el, cx, cy }) => {
-      const dx = cx - mouseX;
-      const dy = cy - mouseY;
-      const dist = Math.hypot(dx, dy);
-      if (dist < RADIUS) {
-        const force = (1 - dist / RADIUS) * STRENGTH;
-        const angle = Math.atan2(dy, dx);
-        el.style.transform = `translate(${Math.cos(angle) * force}px, ${Math.sin(angle) * force}px)`;
+  measureHomes();
+
+  window.addEventListener('resize', queueMeasure, {
+    passive: true
+  });
+
+  window.addEventListener('scroll', queueMeasure, {
+    passive: true
+  });
+
+  // Avoid unnecessary work when the text is off-screen.
+  if ('IntersectionObserver' in window) {
+    const visibleTargets = new Set();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          visibleTargets.add(entry.target);
+        } else {
+          visibleTargets.delete(entry.target);
+        }
+      });
+
+      active = visibleTargets.size > 0;
+
+      if (active) {
+        scheduleScatter(pointerX, pointerY);
       } else {
-        el.style.transform = 'translate(0,0)';
+        scheduleScatter(-9999, -9999);
       }
     });
+
+    targets.forEach(target => observer.observe(target));
   }
 
-  let pendingX = 0, pendingY = 0, frameQueued = false;
-  function scheduleRepel(x, y) {
-    pendingX = x; pendingY = y;
-    if (frameQueued) return;
-    frameQueued = true;
-    requestAnimationFrame(() => { applyRepel(pendingX, pendingY); frameQueued = false; });
-  }
-
-  window.addEventListener('mousemove', (e) => {
+  // Follow the mouse.
+  window.addEventListener('pointermove', event => {
     if (!active) return;
-    scheduleRepel(e.clientX, e.clientY);
+
+    if (event.pointerType && event.pointerType !== 'mouse') {
+      return;
+    }
+
+    scheduleScatter(event.clientX, event.clientY);
   }, { passive: true });
 
-  window.addEventListener('mouseleave', () => {
-    if (!active) return;
-    scheduleRepel(-9999, -9999);
+  // Return letters when the pointer leaves the page.
+  window.addEventListener('blur', () => {
+    scheduleScatter(-9999, -9999);
+  });
+
+  document.addEventListener('mouseleave', () => {
+    scheduleScatter(-9999, -9999);
   });
 }
 
