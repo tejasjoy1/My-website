@@ -167,3 +167,24 @@ img, video, canvas {
     padding: 2rem 1rem;
   }
 }
+/* Force consistent hero content alignment */
+#site .hero-left {
+  align-items: stretch;
+}
+
+#site #repelTitle {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  text-indent: 0;
+}
+
+#site #repelTitle > .hero-line {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
