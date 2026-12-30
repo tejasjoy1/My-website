@@ -348,18 +348,27 @@ a {
 }
 
 /* --- Dynamic Repel Text Characters --- */
-.repel-wrap {
+/* --- Magnetic Scatter Typography --- */
+#repelTitle .ch,
+#repelRole .ch {
   display: inline-block;
-}
-
-.repel-wrap .ch {
-  display: inline-block;
-  transition: transform 0.12s ease-out;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  transform-origin: center center;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform;
 }
 
-.repel-wrap .ch.sp {
+#repelTitle .ch.sp,
+#repelRole .ch.sp {
   width: 0.32em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #repelTitle .ch,
+  #repelRole .ch {
+    transition: none;
+    will-change: auto;
+  }
 }
 
 /* --- Accessible Focus Outline --- */
@@ -870,7 +879,55 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   position: relative;
   display: inline-block;
 }
+/* Hero title — consistent left alignment */
+#repelTitle {
+  margin-left: 0;
+  padding-left: 0;
+  text-indent: 0;
+}
 
+#repelTitle .hero-line {
+  display: block;
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+}
+
+/* Magnetic scatter characters */
+#repelTitle .ch {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+#repelTitle .ch.sp {
+  width: 0.32em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #repelTitle .ch {
+    transition: none;
+    will-change: auto;
+  }
+}
+/* Magnetic Scatter Typography */
+.hero-title .ch {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+
+.hero-title .ch.sp {
+  width: 0.32em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .ch {
+    transition: none;
+  }
+}
 .hero-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
