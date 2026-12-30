@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/scroll-effects.css">
 <link rel="stylesheet" href="css/background-grid.css">
+<link rel="stylesheet" href="css/gd-gallery.css">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
   
@@ -226,11 +227,62 @@
     <p>I design interfaces and user flows that are simple to use and easy to build — from wireframes to high-fidelity, developer-ready prototypes.</p>
     <div class="tag-row"><span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span></div>
   </div>
-  <div class="svc reveal stagger-1" data-tilt>
+  <div class="svc gd-card reveal stagger-1" id="gdCard" data-tilt data-cursor="Open">
     <div class="svc-num">02 /</div>
-    <h3>Graphic Design</h3>
+    <h3><button type="button" class="gd-toggle" id="gdToggle" aria-expanded="false" aria-controls="gdPanel">Graphic Design</button></h3>
     <p>I create visual identities, layouts, and brand assets that give a product or a message a clear, consistent look.</p>
     <div class="tag-row"><span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">Branding</span></div>
+  </div>
+
+  <div class="gd-panel" id="gdPanel" role="region" aria-labelledby="gdHeading" inert>
+    <div class="gd-clip"><div class="gd-inner">
+      <div class="gd-head">
+        <h3 id="gdHeading">Selected campaigns</h3>
+        <button type="button" class="gd-close" id="gdClose">Close ✕</button>
+      </div>
+      <ul class="gd-grid">
+      <li class="gd-item">
+        <div class="gd-cover" aria-hidden="true">
+          <span>Aware</span>
+          <img src="assets/images/campaigns/pgpex-vlm-programme-awareness.jpg" alt="" loading="lazy" onerror="this.remove()">
+        </div>
+        <p class="gd-client">PGPEX-VLM</p>
+        <h4>Programme Awareness Campaign</h4>
+        <p class="gd-desc">Introducing the programme to prospective participants.</p>
+        <a class="gd-link" href="assets/pdfs/pgpex-vlm-programme-awareness.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Programme Awareness Campaign (PDF, new tab)">View Project ↗</a>
+      </li>
+      <li class="gd-item">
+        <div class="gd-cover" aria-hidden="true">
+          <span>Intern</span>
+          <img src="assets/images/campaigns/pgpex-vlm-industry-internship.jpg" alt="" loading="lazy" onerror="this.remove()">
+        </div>
+        <p class="gd-client">PGPEX-VLM</p>
+        <h4>Industry Internship Campaign</h4>
+        <p class="gd-desc">Communicating the programme’s industry internship.</p>
+        <a class="gd-link" href="assets/pdfs/pgpex-vlm-industry-internship.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Industry Internship Campaign (PDF, new tab)">View Project ↗</a>
+      </li>
+      <li class="gd-item">
+        <div class="gd-cover" aria-hidden="true">
+          <span>Support</span>
+          <img src="assets/images/campaigns/pgpex-vlm-employer-support.jpg" alt="" loading="lazy" onerror="this.remove()">
+        </div>
+        <p class="gd-client">PGPEX-VLM</p>
+        <h4>Employer Support Campaign</h4>
+        <p class="gd-desc">Making the case for employer backing.</p>
+        <a class="gd-link" href="assets/pdfs/pgpex-vlm-employer-support.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Employer Support Campaign (PDF, new tab)">View Project ↗</a>
+      </li>
+      <li class="gd-item">
+        <div class="gd-cover" aria-hidden="true">
+          <span>Paths</span>
+          <img src="assets/images/campaigns/doms-emba-career-pathways.jpg" alt="" loading="lazy" onerror="this.remove()">
+        </div>
+        <p class="gd-client">DoMS EMBA</p>
+        <h4>Career Pathways Carousel</h4>
+        <p class="gd-desc">A carousel on career paths for EMBA candidates.</p>
+        <a class="gd-link" href="assets/pdfs/doms-emba-career-pathways.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: DoMS EMBA Career Pathways Carousel (PDF, new tab)">View Project ↗</a>
+      </li>
+      </ul>
+    </div></div>
   </div>
   <div class="svc reveal stagger-2" data-tilt>
     <div class="svc-num">03 /</div>
@@ -433,6 +485,7 @@
 </div>
 
 <script src="js/script.js"></script>
+<script src="js/gd-gallery.js"></script>
 <script src="js/scroll-animation.js"></script>
 <script src="js/scroll-effects.js"></script>
 <script src="js/background-grid.js"></script>
