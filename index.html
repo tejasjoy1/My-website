@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/scroll-effects.css">
 <link rel="stylesheet" href="css/background-grid.css">
 <link rel="stylesheet" href="css/gd-gallery.css">
-
+<link rel="stylesheet" href="css/case-studies.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
   
 </script>
@@ -166,7 +166,7 @@
       </div>
       <div class="availability-pill">● Available for design & analytics roles</div>
       <div class="hero-stats">
-        <div class="hstat"><p>7<sup style="font-size:1rem;color:var(--accent);">th</sup></p><span>Semester</span></div>
+        <div class="hstat"><p>8<sup style="font-size:1rem;color:var(--accent);">th</sup></p><span>Semester</span></div>
 <div class="hstat"><p>4<span style="color:var(--accent)">+</span></p><span>Projects</span></div>
         <div class="hstat"><p>10<span style="color:var(--accent)">+</span></p><span>Technologies</span></div>
       </div>
@@ -175,217 +175,456 @@
   </div>
 </section>
 
+<!-- Original animated glyph bar -->
 <div class="glyph-bar" id="glyphBar" aria-hidden="true"></div>
 
+<!-- Original scrolling skills marquee -->
 <div class="marquee-strip">
   <div class="marquee-inner" id="marq"></div>
 </div>
 
+<!-- Original pinned profile and services layout -->
 <div class="pinned-layout">
 
-    <aside
-        id="pinnedCard"
-        class="pinned-card"
+  <aside
+    id="pinnedCard"
+    class="pinned-card"
+    data-default-eyebrow="Available for work"
+    data-default-title="TEJAS N."
+    data-default-sub="UI/UX Designer • Graphic Designer • Data Analytics"
+    data-default-image="assets/images/profile.jpeg"
+    data-default-href="#contact"
+    data-default-cta="Get in touch →"
+  >
+    <div class="pinned-card-media">
+      <img src="assets/images/profile.jpeg" alt="Tejas">
+    </div>
 
-        data-default-eyebrow="Available for work"
-        data-default-title="TEJAS N."
-        data-default-sub="UI/UX Designer • Graphic Designer • Data Analytics"
-        data-default-image="assets/images/profile.jpeg"
-        data-default-href="#contact"
-        data-default-cta="Get in touch →"
-    >
+    <div class="pinned-card-body">
+      <div class="pinned-card-eyebrow">Available for work</div>
+      <h3 class="pinned-card-title">TEJAS N.</h3>
+      <p class="pinned-card-sub">
+        UI/UX Designer • Graphic Designer • Data Analytics
+      </p>
+      <a href="#contact" class="pinned-card-cta">Get in touch →</a>
+    </div>
+  </aside>
 
-        <div class="pinned-card-media">
-            <img src="assets/images/profile.jpeg" alt="Tejas">
+  <div class="pinned-main">
+
+    <!-- SERVICES -->
+    <div class="sec-head reveal" id="services">
+      <span class="sec-heading">What I do</span>
+      <span class="sec-label">Capabilities</span>
+    </div>
+
+    <div class="services">
+
+      <!-- UI/UX -->
+      <div class="svc reveal" data-tilt>
+        <div class="svc-num">01 /</div>
+        <h3>UI/UX Design</h3>
+        <p>I design interfaces and user flows that are simple to use and easy to build — from wireframes to high-fidelity, developer-ready prototypes.</p>
+        <div class="tag-row">
+          <span class="tag">Figma</span>
+          <span class="tag">Wireframing</span>
+          <span class="tag">Prototyping</span>
         </div>
-
-        <div class="pinned-card-body">
-            <div class="pinned-card-eyebrow">Available for work</div>
-
-            <h3 class="pinned-card-title">
-                TEJAS N.
-            </h3>
-
-            <p class="pinned-card-sub">
-                UI/UX Designer • Graphic Designer • Data Analytics
-            </p>
-
-            <a href="#contact" class="pinned-card-cta">
-                Get in touch →
-            </a>
-        </div>
-
-    </aside>
-
-    <div class="pinned-main">
-
-<div class="sec-head reveal" id="services"><span class="sec-heading">What I do</span><span class="sec-label">Capabilities</span></div>
-<div class="services">
-  <div class="svc reveal" data-tilt>
-    <div class="svc-num">01 /</div>
-    <h3>UI/UX Design</h3>
-    <p>I design interfaces and user flows that are simple to use and easy to build — from wireframes to high-fidelity, developer-ready prototypes.</p>
-    <div class="tag-row"><span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span></div>
-  </div>
-  <div class="svc gd-card reveal stagger-1" id="gdCard" data-tilt data-cursor="Open">
-    <div class="svc-num">02 /</div>
-    <h3><button type="button" class="gd-toggle" id="gdToggle" aria-expanded="false" aria-controls="gdPanel">Graphic Design</button></h3>
-    <p>I create visual identities, layouts, and brand assets that give a product or a message a clear, consistent look.</p>
-    <div class="tag-row"><span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">Branding</span></div>
-  </div>
-
-  <div class="gd-panel" id="gdPanel" role="region" aria-labelledby="gdHeading" inert>
-    <div class="gd-clip"><div class="gd-inner">
-      <div class="gd-head">
-        <h3 id="gdHeading">Selected campaigns</h3>
-        <button type="button" class="gd-close" id="gdClose">Close ✕</button>
       </div>
-      <ul class="gd-grid">
-      <li class="gd-item">
-        <div class="gd-cover" aria-hidden="true">
-          <span>Aware</span>
-          <img src="assets/images/campaigns/pgpex-vlm-programme-awareness.jpg" alt="" loading="lazy" onerror="this.remove()">
-        </div>
-        <p class="gd-client">PGPEX-VLM</p>
-        <h4>Programme Awareness Campaign</h4>
-        <p class="gd-desc">Introducing the programme to prospective participants.</p>
-        <a class="gd-link" href="assets/pdfs/pgpex-vlm-programme-awareness.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Programme Awareness Campaign (PDF, new tab)">View Project ↗</a>
-      </li>
-      <li class="gd-item">
-        <div class="gd-cover" aria-hidden="true">
-          <span>Intern</span>
-          <img src="assets/images/campaigns/pgpex-vlm-industry-internship.jpg" alt="" loading="lazy" onerror="this.remove()">
-        </div>
-        <p class="gd-client">PGPEX-VLM</p>
-        <h4>Industry Internship Campaign</h4>
-        <p class="gd-desc">Communicating the programme’s industry internship.</p>
-        <a class="gd-link" href="assets/pdfs/pgpex-vlm-industry-internship.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Industry Internship Campaign (PDF, new tab)">View Project ↗</a>
-      </li>
-      <li class="gd-item">
-        <div class="gd-cover" aria-hidden="true">
-          <span>Support</span>
-          <img src="assets/images/campaigns/pgpex-vlm-employer-support.jpg" alt="" loading="lazy" onerror="this.remove()">
-        </div>
-        <p class="gd-client">PGPEX-VLM</p>
-        <h4>Employer Support Campaign</h4>
-        <p class="gd-desc">Making the case for employer backing.</p>
-        <a class="gd-link" href="assets/pdfs/pgpex-vlm-employer-support.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: PGPEX-VLM Employer Support Campaign (PDF, new tab)">View Project ↗</a>
-      </li>
-      <li class="gd-item">
-        <div class="gd-cover" aria-hidden="true">
-          <span>Paths</span>
-          <img src="assets/images/campaigns/doms-emba-career-pathways.jpg" alt="" loading="lazy" onerror="this.remove()">
-        </div>
-        <p class="gd-client">DoMS EMBA</p>
-        <h4>Career Pathways Carousel</h4>
-        <p class="gd-desc">A carousel on career paths for EMBA candidates.</p>
-        <a class="gd-link" href="assets/pdfs/doms-emba-career-pathways.pdf" target="_blank" rel="noopener noreferrer" data-cursor="View" aria-label="View project: DoMS EMBA Career Pathways Carousel (PDF, new tab)">View Project ↗</a>
-      </li>
-      </ul>
-    </div></div>
-  </div>
-  <div class="svc reveal stagger-2" data-tilt>
-    <div class="svc-num">03 /</div>
-    <h3>Data Analytics</h3>
-    <p>I turn raw data into decisions — cleaning, analyzing, and visualizing information so design and business choices are backed by evidence.</p>
-    <div class="tag-row"><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
-  </div>
-</div>
 
+      <!-- GRAPHIC DESIGN -->
+      <div class="svc gd-card reveal stagger-1"
+           id="gdCard" data-tilt data-cursor="Open">
+        <div class="svc-num">02 /</div>
+        <h3>
+          <button type="button" class="gd-toggle" id="gdToggle"
+                  aria-expanded="false" aria-controls="gdPanel">
+            Graphic Design
+          </button>
+        </h3>
+        <p>I create visual identities, layouts, and brand assets that give a product or a message a clear, consistent look.</p>
+        <div class="tag-row">
+          <span class="tag">Illustrator</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag">Branding</span>
+        </div>
+      </div>
+
+      <!-- GRAPHIC DESIGN GALLERY -->
+      <div class="gd-panel" id="gdPanel"
+           role="region" aria-labelledby="gdHeading" inert>
+        <div class="gd-clip">
+          <div class="gd-inner">
+
+            <div class="gd-head">
+              <h3 id="gdHeading">Selected campaigns</h3>
+              <button type="button" class="gd-close" id="gdClose">
+                Close ✕
+              </button>
+            </div>
+
+            <ul class="gd-grid">
+
+              <li class="gd-item">
+                <div class="gd-cover" aria-hidden="true">
+                  <span>Aware</span>
+                  <img src="assets/images/campaigns/pgpex-vlm-programme-awareness.jpg"
+                       alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <p class="gd-client">PGPEX-VLM</p>
+                <h4>Programme Awareness Campaign</h4>
+                <p class="gd-desc">Introducing the programme to prospective participants.</p>
+                <a class="gd-link" href="assets/pdfs/pgpex-vlm-programme-awareness.pdf"
+                   target="_blank" rel="noopener noreferrer">View Project ↗</a>
+              </li>
+
+              <li class="gd-item">
+                <div class="gd-cover" aria-hidden="true">
+                  <span>Intern</span>
+                  <img src="assets/images/campaigns/pgpex-vlm-industry-internship.jpg"
+                       alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <p class="gd-client">PGPEX-VLM</p>
+                <h4>Industry Internship Campaign</h4>
+                <p class="gd-desc">Communicating the programme’s industry internship.</p>
+                <a class="gd-link" href="assets/pdfs/pgpex-vlm-industry-internship.pdf"
+                   target="_blank" rel="noopener noreferrer">View Project ↗</a>
+              </li>
+
+              <li class="gd-item">
+                <div class="gd-cover" aria-hidden="true">
+                  <span>Support</span>
+                  <img src="assets/images/campaigns/pgpex-vlm-employer-support.jpg"
+                       alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <p class="gd-client">PGPEX-VLM</p>
+                <h4>Employer Support Campaign</h4>
+                <p class="gd-desc">Making the case for employer backing.</p>
+                <a class="gd-link" href="assets/pdfs/pgpex-vlm-employer-support.pdf"
+                   target="_blank" rel="noopener noreferrer">View Project ↗</a>
+              </li>
+
+              <li class="gd-item">
+                <div class="gd-cover" aria-hidden="true">
+                  <span>Paths</span>
+                  <img src="assets/images/campaigns/doms-emba-career-pathways.jpg"
+                       alt="" loading="lazy" onerror="this.remove()">
+                </div>
+                <p class="gd-client">DoMS EMBA</p>
+                <h4>Career Pathways Carousel</h4>
+                <p class="gd-desc">A carousel on career paths for EMBA candidates.</p>
+                <a class="gd-link" href="assets/pdfs/doms-emba-career-pathways.pdf"
+                   target="_blank" rel="noopener noreferrer">View Project ↗</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA ANALYTICS -->
+      <div class="svc reveal stagger-2" data-tilt>
+        <div class="svc-num">03 /</div>
+        <h3>Data Analytics</h3>
+        <p>I turn raw data into decisions — cleaning, analyzing, and visualizing information so design and business choices are backed by evidence.</p>
+        <div class="tag-row">
+          <span class="tag">Excel</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+
+<!-- Your existing Selected Work section starts immediately below -->
 <section id="work" class="work-section">
-<div class="sec-head reveal"><span class="sec-heading">Selected <em>work</em></span><span class="sec-label">01 — 04</span></div>
-<div>
+  <div class="sec-head reveal">
+    <span class="sec-heading">Selected <em>work</em></span>
+    <span class="sec-label">01 — 04</span>
+  </div>
 
-<!-- PROJECT 01: TINY BLR -->
-<div class="work-item reveal"
-     data-idx="4"
-     tabindex="0"
-     data-cursor="Open"
-     data-preview-image="assets/images/tiny-blr-preview.jpg">
-    <div class="work-num">01</div>
-
-    <div class="work-main">
-
-        <h3>Tiny BLR — 3D Airport Digital Twin</h3>
-
-        <div class="work-tags">
+  <div>
+    <!-- PROJECT 01: TINY BLR -->
+    <article class="cs">
+      <div class="work-item reveal" data-case id="p-blr"
+           data-cursor="Open"
+           data-preview-image="assets/images/tiny-blr-preview.jpg"
+           data-preview-href="https://tiny-blr.onrender.com/">
+        <div class="work-num">01</div>
+        <div class="work-main">
+          <h3>
+            <button class="cs-toggle" type="button"
+                    aria-expanded="false" aria-controls="cs-blr"
+                    data-cursor="Open">
+              Tiny BLR — 3D Airport Digital Twin
+            </button>
+          </h3>
+          <div class="work-tags">
+            <span class="tag">Personal project</span>
             <span class="tag">Three.js</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">OpenStreetMap</span>
-            <span class="tag">ADS-B</span>
+          </div>
+          <div class="work-desc">
+            <span>An interactive 3D digital representation of Kempegowda International Airport, Bengaluru.</span>
+          </div>
         </div>
+        <div class="work-arrow" aria-hidden="true">+</div>
+      </div>
 
-        <div class="work-desc">
-            <span>
-                An interactive 3D digital representation of
-                Kempegowda International Airport, Bengaluru.
-                Built using Three.js and Node.js, featuring
-                airport infrastructure, real-world geographic
-                surroundings and ADS-B aircraft tracking
-                integration.
+      <div class="cs-panel" id="cs-blr" inert>
+        <div class="cs-clip">
+          <div class="cs-inner">
+            <header>
+              <p class="cs-title">An airport, in your browser</p>
+              <p class="cs-lede">A personal portfolio project that recreates Bengaluru’s airport as an interactive 3D scene.</p>
+            </header>
 
-                <span class="project-links">
+            <figure class="cs-visual">
+              <span aria-hidden="true">BLR</span>
+              <img src="assets/images/tiny-blr-preview.jpg"
+                   alt="Tiny BLR preview" loading="lazy"
+                   onerror="this.remove()">
+            </figure>
 
-                    <a class="project-btn"
-                       href="https://tiny-blr.onrender.com/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Live Demo ↗
-                    </a>
+            <ol class="cs-steps">
+              <li>
+                <h4>Objective</h4>
+                <p>Represent Kempegowda International Airport digitally, in a form people can explore.</p>
+              </li>
+              <li>
+                <h4>Approach</h4>
+                <p>Built the experience with Three.js and Node.js, using real-world geographic surroundings.</p>
+              </li>
+              <li>
+                <h4>Key features</h4>
+                <ul>
+                  <li>3D airport infrastructure</li>
+                  <li>Real-world surroundings</li>
+                  <li>ADS-B aircraft tracking integration</li>
+                </ul>
+              </li>
+              <li>
+                <h4>Outcome</h4>
+                <p>An interactive live demo you can open and explore.</p>
+              </li>
+            </ol>
 
-                </span>
-            </span>
+            <div class="cs-foot">
+              <div class="work-tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">OpenStreetMap</span>
+                <span class="tag">ADS-B</span>
+              </div>
+              <div class="cs-actions">
+                <a class="project-btn" href="https://tiny-blr.onrender.com/"
+                   target="_blank" rel="noopener noreferrer"
+                   data-cursor="Visit">Live Demo ↗</a>
+                <button class="cs-close" type="button">Close</button>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </article>
 
-    </div>
+    <!-- PROJECT 02: TIMETOPRINT -->
+    <article class="cs">
+      <div class="work-item reveal" data-case id="p-ttp"
+           data-cursor="Open"
+           data-preview-image="assets/images/timetoprint.png"
+           data-preview-href="https://tejasjoy1.github.io/TimeToPrint/">
+        <div class="work-num">02</div>
+        <div class="work-main">
+          <h3>
+            <button class="cs-toggle" type="button"
+                    aria-expanded="false" aria-controls="cs-ttp"
+                    data-cursor="Open">TimeToPrint</button>
+          </h3>
+          <div class="work-tags">
+            <span class="tag">Active build</span>
+            <span class="tag">Development</span>
+          </div>
+          <div class="work-desc">
+            <span>An in-progress platform streamlining the print-ordering workflow end to end.</span>
+          </div>
+        </div>
+        <div class="work-arrow" aria-hidden="true">+</div>
+      </div>
 
-    <div class="work-arrow">+</div>
+      <div class="cs-panel" id="cs-ttp" inert>
+        <div class="cs-clip">
+          <div class="cs-inner">
+            <header>
+              <p class="cs-title">Print ordering, streamlined</p>
+              <p class="cs-lede">A print-ordering workflow platform, currently in active development.</p>
+            </header>
 
-</div>
-<!-- END TINY BLR -->
+            <figure class="cs-visual">
+              <span aria-hidden="true">Print</span>
+              <img src="assets/images/timetoprint.png"
+                   alt="TimeToPrint preview" loading="lazy"
+                   onerror="this.remove()">
+            </figure>
 
-<div class="work-item reveal"
-     data-idx="0"
-     tabindex="0"
-     data-cursor="Open"
-     data-preview-image="assets/images/timetoprint.png"
-     data-preview-href="https://tejasjoy1.github.io/TimeToPrint/">
-         <div class="work-num">02</div>
-    <div class="work-main">
-      <h3>Timetoprint</h3>
-      <div class="work-tags"><span class="tag">Active build</span><span class="tag">Development</span></div>
-      <div class="work-desc"><span>An in-progress platform streamlining the print-ordering workflow end to end — currently in active development.</span></div>
-    </div>
-    <div class="work-arrow">+</div>
+            <ol class="cs-steps">
+              <li>
+                <h4>Objective</h4>
+                <p>Streamline the print-ordering workflow from end to end.</p>
+              </li>
+              <li>
+                <h4>Status</h4>
+                <p>Active build. The platform is still in development and is not a finished product.</p>
+              </li>
+            </ol>
+
+            <div class="cs-foot">
+              <div class="work-tags">
+                <span class="tag">In development</span>
+              </div>
+              <div class="cs-actions">
+                <a class="project-btn"
+                   href="https://tejasjoy1.github.io/TimeToPrint/"
+                   target="_blank" rel="noopener noreferrer"
+                   data-cursor="Visit">Live Demo ↗</a>
+                <button class="cs-close" type="button">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 03: BRUTE FORCE -->
+    <article class="cs">
+      <div class="work-item reveal stagger-1" data-case id="p-brute"
+           data-cursor="Open"
+           data-preview-image="assets/images/bruteforce.png"
+           data-preview-href="#p-brute">
+        <div class="work-num">03</div>
+        <div class="work-main">
+          <h3>
+            <button class="cs-toggle" type="button"
+                    aria-expanded="false" aria-controls="cs-brute"
+                    data-cursor="Open">Brute Force Password Cracker</button>
+          </h3>
+          <div class="work-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Security</span>
+          </div>
+          <div class="work-desc">
+            <span>A security-testing tool built to simulate and study brute-force attack patterns.</span>
+          </div>
+        </div>
+        <div class="work-arrow" aria-hidden="true">+</div>
+      </div>
+
+      <div class="cs-panel" id="cs-brute" inert>
+        <div class="cs-clip">
+          <div class="cs-inner">
+            <header>
+              <p class="cs-title">Studying the attack to plan the defence</p>
+              <p class="cs-lede">A security-testing tool for simulating brute-force attack patterns.</p>
+            </header>
+
+            <figure class="cs-visual">
+              <span aria-hidden="true">****</span>
+              <img src="assets/images/bruteforce.png"
+                   alt="Brute Force Password Cracker preview"
+                   loading="lazy" onerror="this.remove()">
+            </figure>
+
+            <ol class="cs-steps">
+              <li>
+                <h4>Objective</h4>
+                <p>Simulate and study how brute-force attacks behave.</p>
+              </li>
+              <li>
+                <h4>Application</h4>
+                <p>Used to reason about password strength and defensive design.</p>
+              </li>
+            </ol>
+
+            <div class="cs-foot">
+              <div class="work-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Security</span>
+              </div>
+              <button class="cs-close" type="button">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 04: CROP MANAGEMENT -->
+    <article class="cs">
+      <div class="work-item reveal stagger-2" data-case id="p-crop"
+           data-cursor="Open"
+           data-preview-image="assets/images/crop-management.png"
+           data-preview-href="#p-crop">
+        <div class="work-num">04</div>
+        <div class="work-main">
+          <h3>
+            <button class="cs-toggle" type="button"
+                    aria-expanded="false" aria-controls="cs-crop"
+                    data-cursor="Open">Crop Management System</button>
+          </h3>
+          <div class="work-tags">
+            <span class="tag">Backend</span>
+            <span class="tag">Database Design</span>
+          </div>
+          <div class="work-desc">
+            <span>A full-stack system for tracking crop cycles and farm data.</span>
+          </div>
+        </div>
+        <div class="work-arrow" aria-hidden="true">+</div>
+      </div>
+
+      <div class="cs-panel" id="cs-crop" inert>
+        <div class="cs-clip">
+          <div class="cs-inner">
+            <header>
+              <p class="cs-title">Farm data, kept in order</p>
+              <p class="cs-lede">A full-stack system for tracking crop cycles and farm data.</p>
+            </header>
+
+            <figure class="cs-visual">
+              <span aria-hidden="true">Crop</span>
+              <img src="assets/images/crop-management.png"
+                   alt="Crop Management System preview"
+                   loading="lazy" onerror="this.remove()">
+            </figure>
+
+            <ol class="cs-steps">
+              <li>
+                <h4>Objective</h4>
+                <p>Keep track of crop cycles and farm data.</p>
+              </li>
+              <li>
+                <h4>Approach</h4>
+                <p>Built around a normalized database schema.</p>
+              </li>
+              <li>
+                <h4>Design</h4>
+                <p>A straightforward interface over the data.</p>
+              </li>
+            </ol>
+
+            <div class="cs-foot">
+              <div class="work-tags">
+                <span class="tag">Backend</span>
+                <span class="tag">Database Design</span>
+                <span class="tag">UI/UX</span>
+              </div>
+              <button class="cs-close" type="button">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
   </div>
-<div class="work-item reveal stagger-1"
-     data-idx="1"
-     tabindex="0"
-     data-cursor="Open"
-     data-preview-image="assets/images/bruteforce.png">
-         <div class="work-num">03</div>
-    <div class="work-main">
-      <h3>Brute Force Password Cracker</h3>
-      <div class="work-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Security</span></div>
-      <div class="work-desc"><span>A security-testing tool built to simulate and study brute-force attack patterns, used to reason about password strength and defensive design.</span></div>
-    </div>
-    <div class="work-arrow">+</div>
-  </div>
-<div class="work-item reveal stagger-2"
-     data-idx="2"
-     tabindex="0"
-     data-cursor="Open"
-     data-preview-image="assets/images/crop-management.png">
-         <div class="work-num">04</div>
-    <div class="work-main">
-      <h3>Crop Management System</h3>
-      <div class="work-tags"><span class="tag">Backend</span><span class="tag">Database Design</span><span class="tag">UI/UX</span></div>
-      <div class="work-desc"><span>A full-stack system for tracking crop cycles and farm data, built around a normalized database schema and a straightforward interface.</span></div>
-    </div>
-    <div class="work-arrow">+</div>
-  </div>
-</div>
 </section>
 
 <div class="sec-head reveal" id="experience"><span class="sec-heading">Experience</span><span class="sec-label">Internship</span></div>
@@ -412,7 +651,7 @@
 <div class="about-strip">
   <div class="about-left reveal">
     <h2>A designer who backs every decision with <em>data</em>.</h2>
-    <p>I'm Tejas — an Information Science and Engineering student at DSATM, currently in my 7th semester. I work across UI/UX design, graphic design, and data analytics — starting with the user and the numbers, then designing interfaces and visuals that reflect what the data actually says.</p>
+    <p>I'm Tejas — an Information Science and Engineering student at DSATM, currently in my 8th semester. I work across UI/UX design, graphic design, and data analytics — starting with the user and the numbers, then designing interfaces and visuals that reflect what the data actually says.</p>
     <p style="margin-top:.9rem;">That's taken me from designing and prototyping product interfaces, to building visual identities and layouts as a graphic designer, and most recently to interning as a <b>Data Analytics Intern</b> at Unlox Academy, in collaboration with Finsetisis. I care less about how a project looks in a demo and more about whether the decisions behind it hold up.</p>
   </div>
   <div class="about-right reveal stagger-1">
@@ -430,21 +669,82 @@
     </div>
   </div>
 </div>
-    </div>
-</div>
-<div class="sec-head reveal" id="contact"><span class="sec-heading">Contact</span></div>
-<div class="contact-strip">
-  <div class="contact-left reveal">
-    <h2 class="cta-big">Got something<br>worth <em>building?</em></h2>
-    <p>Open to DTS and development roles — happy to talk through a project, an internship, or just backend architecture in general.</p>
-  </div>
-  <div class="contact-right reveal stagger-1">
-    <a href="mailto:tejasjoy1@gmail.com" class="contact-link" data-cursor="Mail"><span>tejasjoy1@gmail.com</span><small>Email ↗</small></a>
-    <a href="https://instagram.com/tejasjoy_02" class="contact-link" target="_blank" data-cursor="Visit"><span>@tejasjoy_02</span><small>Instagram ↗</small></a>
-    <a href="assets/Tejas_N_Resume.pdf" class="contact-link" download="Tejas_N_Resume.pdf" data-cursor="Download"><span>Resume</span><small>Download ↓</small></a>
-  </div>
-</div>
 
+</div> <!-- closes .pinned-main -->
+</div> <!-- closes .pinned-layout -->
+
+<section id="contact" class="ct" aria-labelledby="ct-title">
+  <div class="ct-shell">
+
+    <!-- Small section header -->
+    <div class="ct-meta">
+      <span>CONTACT / 01</span>
+      <span><i></i> AVAILABLE FOR OPPORTUNITIES</span>
+    </div>
+
+    <!-- Interactive TEJAS particle signature -->
+    <div class="ct-signature" id="ctSignature" aria-label="TEJAS">
+      <canvas id="ctParticles" aria-hidden="true"></canvas>
+      <span class="ct-sr-only">TEJAS</span>
+    </div>
+
+    <!-- Main contact message -->
+    <div class="ct-main">
+      <div class="ct-message">
+        <p class="ct-message-label">THE NEXT MOVE STARTS HERE</p>
+
+        <h2 id="ct-title">
+          LIKE WHAT YOU SEE?
+          <em>LET'S TALK.</em>
+        </h2>
+
+        <p class="ct-invite">
+          Have a project, an opportunity or an interesting idea?
+          Let's make something meaningful.
+        </p>
+      </div>
+
+      <a class="ct-start" href="mailto:tejasjoy1@gmail.com">
+        <span>START A CONVERSATION</span>
+        <b>↗</b>
+      </a>
+    </div>
+
+    <!-- Contact links -->
+    <div class="ct-bottom">
+      <div class="ct-links">
+
+        <a href="mailto:tejasjoy1@gmail.com">
+          <small>01 / EMAIL</small>
+          <span>tejasjoy1@gmail.com</span>
+          <b>↗</b>
+        </a>
+
+        <a href="https://instagram.com/tejasjoy_02"
+           target="_blank" rel="noopener noreferrer">
+          <small>02 / INSTAGRAM</small>
+          <span>@tejasjoy_02</span>
+          <b>↗</b>
+        </a>
+
+        <a href="assets/Tejas_N_Resume.pdf"
+           download="Tejas_N_Resume.pdf">
+          <small>03 / RESUME</small>
+          <span>Download PDF</span>
+          <b>↓</b>
+        </a>
+
+      </div>
+
+      <div class="ct-signoff">
+        <span>© TEJAS N.</span>
+        <span>DESIGN · DIGITAL · DATA</span>
+        <span>BENGALURU, INDIA</span>
+      </div>
+    </div>
+
+  </div>
+</section>
 <footer>
   <div class="status-left"><span class="dot-live"></span> <span id="clockText">IST 00:00:00</span></div>
   <div class="status-right">
@@ -486,6 +786,7 @@
 
 <script src="js/script.js"></script>
 <script src="js/gd-gallery.js"></script>
+<script src="js/case-studies.js"></script>
 <script src="js/scroll-animation.js"></script>
 <script src="js/scroll-effects.js"></script>
 <script src="js/background-grid.js"></script>

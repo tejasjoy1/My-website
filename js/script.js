@@ -348,30 +348,35 @@ function loaderParallaxLoop() {
 /* =========================================================
    INITIALIZATION
 ========================================================= */
-
 function initAll() {
-  if (typeof window.initPinnedSidebar === 'function') {
-    window.initPinnedSidebar();
-  }
-  buildMarquee();
-  buildGlyphBar();
-  initReveal();
-  initWork();
-  initClock();
-  initCursor();
-  initMagnetic();
-  initTilt();
-  initScrollProgress();
-  initActiveNav();
-  initMobileMenu();
-  initToTop();
-  initRepelText();
-  initPageWipe();
-  initFooterPing();
-  initSpotlight();
-  initThemeToggle();
-}
+  const features = [
+    buildMarquee,
+    buildGlyphBar,
+    initReveal,
+    initWork,
+    initClock,
+    initCursor,
+    initMagnetic,
+    initTilt,
+    initScrollProgress,
+    initActiveNav,
+    initMobileMenu,
+    initToTop,
+    initRepelText,
+    initPageWipe,
+    initFooterPing,
+    initSpotlight,
+    initThemeToggle
+  ];
 
+  features.forEach(feature => {
+    try {
+      feature();
+    } catch (error) {
+      console.error("Portfolio feature error:", error);
+    }
+  });
+}
 function buildMarquee() {
   const items = ['Figma', 'Adobe XD', 'Illustrator', 'Photoshop', 'UI / UX Design', 'Data Analytics', 'SQL', 'Power BI', 'Excel', 'Branding'];
   const wrap = document.getElementById('marq');

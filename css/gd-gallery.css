@@ -46,3 +46,8 @@ body:not(.cursor-ready) .gd-card{cursor:pointer}
 @container (max-width:460px){.gd-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.gd-inner{padding:1.6rem 1.25rem}}
 @media (prefers-reduced-motion:reduce){.gd-panel,.gd-item,.gd-cover img,.gd-card::after{transition:none!important}}
+
+/* Hide large campaign placeholder words */
+.gd-cover > span {
+  display: none !important;
+}

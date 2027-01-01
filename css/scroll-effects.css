@@ -164,3 +164,24 @@
     opacity: 1 !important;
   }
 }
+/* Stop the pinned profile card before Contact */
+.pinned-layout {
+  position: relative;
+  align-items: start;
+}
+
+.pinned-card {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+}
+
+/* Contact uses the entire page width */
+#contact.ct {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  clear: both;
+}
