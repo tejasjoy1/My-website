@@ -1,0 +1,39 @@
+/* Mobile + tablet only. The <link> is limited to max-width:1024px, so desktop never applies this file. */
+
+/* Tablet and phone: touch targets and touch behaviour */
+.pinned-card-cta,.gd-close,.footer-link,footer a,.to-top{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.mobile-menu{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+.mobile-menu a{min-height:48px;flex-shrink:0;display:flex;align-items:center}
+.nav-burger,.theme-toggle{min-width:44px;min-height:44px}
+.nav-cta{min-height:44px;white-space:nowrap}
+#ctParticles{touch-action:pan-y}
+a,button,[role="button"]{-webkit-tap-highlight-color:rgba(230,35,25,.15)}
+@media (pointer:coarse){.cursor-dot,.cursor-ring,.loader-enter-cursor{display:none}}
+
+@media (max-width:767px){
+  /* Intro: the whole screen enters, not just a small central box */
+  #portfolio-intro{height:100vh;height:100dvh}
+  .laptop-screen-hotspot{inset:0;width:auto;height:auto;border-radius:0}
+
+  .hero-eyebrow{flex-wrap:wrap;line-height:1.7}
+  .tag{font-size:max(.72rem,11.5px)}
+
+  footer{gap:.5rem}
+  footer .status-right{display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;row-gap:.25rem}
+  footer .status-right span{white-space:nowrap}
+  /* keep the back-to-top button off the footer text */
+  footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .to-top{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+}
+
+@media (max-width:359px){
+  nav{padding-left:1rem;padding-right:1rem}
+  nav .logo{white-space:nowrap}
+  .nav-cta{padding-left:.7rem;padding-right:.7rem}
+  nav > div:last-child{gap:.5rem !important}
+}
+
+/* scroll-effects.css re-applies sticky after its own mobile rule, so the card covered the projects */
+@media (max-width:820px){
+  .pinned-layout .pinned-card{position:static;top:auto;margin:0 1.2rem 1.6rem}
+}
