@@ -134,6 +134,7 @@ if (finePointer) {
     }, { passive: true });
 
 function loaderParallaxLoop() {
+    if (portfolioStarted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     currentX += (targetX - currentX) * 0.05;
     currentY += (targetY - currentY) * 0.05;
 
@@ -382,6 +383,10 @@ function buildMarquee() {
   const wrap = document.getElementById('marq');
   const seq = [...items, ...items].map(t => `<span>${t}</span><span class="dot">◆</span>`).join('');
   wrap.innerHTML = seq;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { wrap.style.animationPlayState = e.isIntersecting ? '' : 'paused'; })
+      .observe(wrap.parentElement);
+  }
 }
 
 function buildGlyphBar() {
@@ -478,15 +483,17 @@ function initCursor() {
     mx = e.clientX; 
     my = e.clientY;
     dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+    if (!ringRaf) ringRaf = requestAnimationFrame(loop);
   });
 
+  let ringRaf = 0;
   function loop() {
     rx += (mx - rx) * 0.18;
     ry += (my - ry) * 0.18;
     ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(loop);
+    ringRaf = (Math.abs(mx - rx) + Math.abs(my - ry) > 0.1) ? requestAnimationFrame(loop) : 0;
   }
-  loop();
+  ringRaf = requestAnimationFrame(loop);
 
   window.addEventListener('mousedown', () => ring.classList.add('pressed'));
   window.addEventListener('mouseup', () => ring.classList.remove('pressed'));
@@ -752,7 +759,7 @@ function initRepelText() {
 
   // Recalculate positions when the layout changes.
   function queueMeasure() {
-    if (measureQueued) return;
+    if (measureQueued || !active) return;
 
     measureQueued = true;
 
@@ -793,6 +800,7 @@ function initRepelText() {
       active = visibleTargets.size > 0;
 
       if (active) {
+        queueMeasure();
         scheduleScatter(pointerX, pointerY);
       } else {
         scheduleScatter(-9999, -9999);
