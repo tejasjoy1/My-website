@@ -546,3 +546,30 @@ body.cursor-ready .cs-toggle{cursor:none}
 .ct-signoff {
   margin-top: .9rem;
 }
+
+/* RIOTTERS-STYLE TEJAS WAVE BANNER */
+
+.ct-signature {
+  width: calc(100% + 5rem);
+  margin-left: -2.5rem;
+  height: clamp(145px, 16vw, 210px);
+  background: #080808;
+  overflow: hidden;
+  border-block: 1px solid #292929;
+}
+
+#ctParticles {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+@media (max-width: 700px) {
+  .ct-signature {
+    width: calc(100% + 2.5rem);
+    margin-left: -1.25rem;
+    height: 145px;
+  }
+}

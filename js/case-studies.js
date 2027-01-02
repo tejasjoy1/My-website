@@ -1,85 +1,154 @@
+/* ============================================
+   CASE STUDIES + CONTACT INTERACTIONS
+============================================ */
+
 (() => {
   const studies = [...document.querySelectorAll('.cs')];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const reduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  /* PROJECT EXPANSION */
 
   function setOpen(cs, open) {
     const row = cs.querySelector('.work-item');
     const btn = cs.querySelector('.cs-toggle');
+    const panel = cs.querySelector('.cs-panel');
+
+    if (!row || !btn || !panel) return;
+
     cs.classList.toggle('is-open', open);
     row.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open);
-    cs.querySelector('.cs-panel').inert = !open;
-    row.dataset.cursor = btn.dataset.cursor = open ? 'Close' : 'Open';
+
+    btn.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+
+    row.dataset.cursor = open ? 'Close' : 'Open';
+    btn.dataset.cursor = open ? 'Close' : 'Open';
+
     const label = document.getElementById('cursorLabel');
-    if (label && row.matches(':hover')) label.textContent = row.dataset.cursor;
+
+    if (label && row.matches(':hover')) {
+      label.textContent = row.dataset.cursor;
+    }
   }
 
-  studies.forEach((cs) => {
+  studies.forEach(cs => {
     const row = cs.querySelector('.work-item');
     const btn = cs.querySelector('.cs-toggle');
     const panel = cs.querySelector('.cs-panel');
+    const closeBtn = cs.querySelector('.cs-close');
+
+    if (!row || !btn || !panel) return;
+
     const close = () => {
       setOpen(cs, false);
       btn.focus({ preventScroll: true });
       row.scrollIntoView({ block: 'nearest' });
     };
 
-    // The button's click (mouse, Enter, Space) bubbles up to the row
     row.addEventListener('click', () => {
       const open = !cs.classList.contains('is-open');
-      studies.forEach((other) => setOpen(other, other === cs && open));
+
+      studies.forEach(other => {
+        setOpen(other, other === cs && open);
+      });
     });
-    cs.querySelector('.cs-close').addEventListener('click', close);
-    cs.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && cs.classList.contains('is-open')) close();
+
+    closeBtn?.addEventListener('click', close);
+
+    cs.addEventListener('keydown', event => {
+      if (
+        event.key === 'Escape' &&
+        cs.classList.contains('is-open')
+      ) {
+        close();
+      }
     });
-    panel.addEventListener('transitionend', (e) => {
-      if (e.target !== panel || e.propertyName !== 'grid-template-rows') return;
+
+    panel.addEventListener('transitionend', event => {
+      if (
+        event.target !== panel ||
+        event.propertyName !== 'grid-template-rows'
+      ) return;
+
       window.ScrollTrigger?.refresh();
-      // Closing a study above can push the new one off screen
-      if (cs.classList.contains('is-open') && row.getBoundingClientRect().top < 0) {
-        row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+
+      if (
+        cs.classList.contains('is-open') &&
+        row.getBoundingClientRect().top < 0
+      ) {
+        row.scrollIntoView({
+          behavior: reduced ? 'auto' : 'smooth'
+        });
       }
     });
   });
 
-  /* Copy email */
+  /* COPY EMAIL — OPTIONAL */
+
   const copy = document.getElementById('ctCopy');
   const address = document.getElementById('ctAddress');
   const status = document.getElementById('ctStatus');
-  if (!copy || !address || !status) return;
-  let timer;
 
-  function fallbackCopy(text) {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(area);
-    area.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch { ok = false; }
-    area.remove();
-    copy.focus({ preventScroll: true });
-    return ok;
-  }
+  if (copy && address && status) {
+    let timer;
 
-  copy.addEventListener('click', async () => {
-    const text = address.textContent.trim();
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch {
-      ok = fallbackCopy(text);
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+
+      area.value = text;
+      area.style.cssText = 'position:fixed;opacity:0';
+
+      document.body.appendChild(area);
+      area.select();
+
+      let ok = false;
+
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+
+      area.remove();
+      copy.focus({ preventScroll: true });
+
+      return ok;
     }
-    if (!ok) window.getSelection().selectAllChildren(address);
-    status.textContent = ok ? 'Email copied!' : 'Copy failed. The address is selected, so copy it manually.';
-    clearTimeout(timer);
-    timer = setTimeout(() => { status.textContent = ''; }, 3000);
-  });
+
+    copy.addEventListener('click', async () => {
+      const text = address.textContent.trim();
+      let ok = false;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(text);
+      }
+
+      if (!ok) {
+        window.getSelection().selectAllChildren(address);
+      }
+
+      status.textContent = ok
+        ? 'Email copied!'
+        : 'Copy failed. The address is selected, so copy it manually.';
+
+      clearTimeout(timer);
+
+      timer = setTimeout(() => {
+        status.textContent = '';
+      }, 3000);
+    });
+  }
 })();
+
+
 /* ============================================
-   TEJAS — INTERACTIVE PARTICLE SIGNATURE
+   TEJAS — RIOTTERS-INSPIRED WAVE FIELD
 ============================================ */
 
 (() => {
@@ -95,244 +164,325 @@
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  const ink = getComputedStyle(signature)
-    .getPropertyValue('--ink').trim() || '#151515';
-
-  const accent = getComputedStyle(signature)
-    .getPropertyValue('--accent').trim() || '#e5251f';
+  const LIGHT = '#f4f1eb';
+  const RED = '#e5251f';
 
   const pointer = {
     x: -1000,
     y: -1000,
-    active: false
+    inside: false
   };
 
-  let particles = [];
+  const maskCanvas = document.createElement('canvas');
+  const maskCtx = maskCanvas.getContext('2d');
+
+  if (!maskCtx) return;
+
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let animationId = null;
-  let visible = true;
 
-  const sampleCanvas = document.createElement('canvas');
-  const sampleCtx = sampleCanvas.getContext('2d');
+  let textMask = null;
+  let raf = null;
+  let visible = false;
 
-  if (!sampleCtx) return;
+  // Interaction strength fades out after the pointer leaves.
+  let interactionStrength = 0;
 
-  function buildParticles() {
+  /* ------------------------------------------
+     BUILD THE TEJAS LETTER MASK
+  ------------------------------------------ */
+
+  function buildMask() {
     const rect = signature.getBoundingClientRect();
 
-    width = Math.floor(rect.width);
-    height = Math.floor(rect.height);
+    const newWidth = Math.floor(rect.width);
+    const newHeight = Math.floor(rect.height);
 
-    if (!width || !height) return;
+    if (!newWidth || !newHeight) return;
 
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = newWidth;
+    height = newHeight;
+
+    // Limit canvas resolution to reduce rendering cost.
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    sampleCanvas.width = width;
-    sampleCanvas.height = height;
+    maskCanvas.width = width;
+    maskCanvas.height = height;
 
-    sampleCtx.clearRect(0, 0, width, height);
+    maskCtx.clearRect(0, 0, width, height);
 
     const fontFamily =
       getComputedStyle(signature)
-        .getPropertyValue('--font-pixel').trim() ||
-      '"DotGothic16", sans-serif';
+        .getPropertyValue('--font-pixel')
+        .trim() || '"DotGothic16", monospace';
 
-    const fontSize = Math.min(height * 0.76, width * 0.20);
+    // Keep the word prominent but leave room around it.
+    const fontSize = Math.min(height * 0.78, width * 0.20);
 
-    sampleCtx.font = `900 ${fontSize}px ${fontFamily}`;
-    sampleCtx.textAlign = 'center';
-    sampleCtx.textBaseline = 'middle';
-    sampleCtx.fillStyle = '#fff';
+    maskCtx.font = `700 ${fontSize}px ${fontFamily}`;
+    maskCtx.textAlign = 'center';
+    maskCtx.textBaseline = 'middle';
+    maskCtx.fillStyle = '#fff';
 
-    const word = 'TEJAS';
-    const measuredWidth = sampleCtx.measureText(word).width;
-    const targetWidth = Math.min(width * 0.82, height * 5);
+    const measuredWidth = maskCtx.measureText('TEJAS').width;
 
     const scaleX = Math.min(
-      targetWidth / measuredWidth,
-      2.2
+      2.5,
+      (width * 0.58) / measuredWidth
     );
 
-    sampleCtx.translate(width / 2, 0);
-    sampleCtx.scale(scaleX, 1);
-    sampleCtx.fillText(word, 0, height / 2);
+    maskCtx.save();
+    maskCtx.translate(width / 2, height / 2);
+    maskCtx.scale(scaleX, 1);
+    maskCtx.fillText('TEJAS', 0, 0);
+    maskCtx.restore();
 
-    // Sample the rendered letters to create particles.
-    const pixels = sampleCtx.getImageData(
-      0, 0, width, height
+    textMask = maskCtx.getImageData(
+      0,
+      0,
+      width,
+      height
     ).data;
 
-    const step = width < 600 ? 5 : 7;
-    const nextParticles = [];
-
-    for (let y = 0; y < height; y += step) {
-      for (let x = 0; x < width; x += step) {
-        const index = (y * width + x) * 4;
-
-        if (pixels[index + 3] > 100) {
-          const isAccent = Math.random() < 0.17;
-
-          nextParticles.push({
-            homeX: x,
-            homeY: y,
-            x,
-            y,
-            vx: 0,
-            vy: 0,
-            accent: isAccent
-          });
-        }
-      }
-    }
-
-    particles = nextParticles;
-
-    draw();
+    render();
   }
 
-  function draw() {
+  /* ------------------------------------------
+     DRAW THE STROKE FIELD
+  ------------------------------------------ */
+
+  function render() {
+    if (!width || !height || !textMask) return;
+
     ctx.clearRect(0, 0, width, height);
 
-    particles.forEach(p => {
-      if (!reducedMotion) {
-        // Magnetic repulsion around the cursor.
-        if (pointer.active) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
+    const backgroundLines = new Path2D();
+    const textLines = new Path2D();
+    const redLines = new Path2D();
+
+    // Stroke spacing controls the density.
+    const stepX = width < 600 ? 10 : 12;
+    const stepY = 10;
+
+    const radius = 155;
+
+    let col = 0;
+
+    for (let x = 4; x < width; x += stepX, col++) {
+      let row = 0;
+
+      for (let y = 4; y < height; y += stepY, row++) {
+
+        // Several combined sine waves create the flowing pattern.
+        const waveA = Math.sin(
+          x * 0.012 + y * 0.025
+        ) * 8;
+
+        const waveB = Math.sin(
+          x * 0.007 - y * 0.035
+        ) * 6;
+
+        let px = x;
+        let py = y + waveA + waveB;
+
+        let influence = 0;
+
+        /* Mouse distortion */
+
+        if (
+          pointer.inside &&
+          !reducedMotion
+        ) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+
           const distance = Math.hypot(dx, dy);
-          const radius = 95;
 
           if (distance < radius && distance > 0.1) {
-            const strength =
-              Math.pow(1 - distance / radius, 2) * 1.2;
+            influence =
+              Math.pow(1 - distance / radius, 2) *
+              interactionStrength;
 
-            p.vx += (dx / distance) * strength;
-            p.vy += (dy / distance) * strength;
+            // Push and bend nearby strokes.
+            px += (dx / distance) * influence * 24;
+            py += (dy / distance) * influence * 28;
           }
         }
 
-        // Spring force pulls particles back home.
-        p.vx += (p.homeX - p.x) * 0.045;
-        p.vy += (p.homeY - p.y) * 0.045;
+        /* Diagonal stroke direction */
 
-        // Friction makes the return smooth.
-        p.vx *= 0.84;
-        p.vy *= 0.84;
+        const angle =
+          -0.85 +
+          Math.sin(x * 0.012 + y * 0.022) * 0.24 +
+          influence * 0.65;
 
-        p.x += p.vx;
-        p.y += p.vy;
+        const length = 5.5 + influence * 4;
+
+        const dx = Math.cos(angle) * length;
+        const dy = Math.sin(angle) * length;
+
+        /* Determine whether this stroke belongs to TEJAS */
+
+        const maskIndex = (y * width + x) * 4;
+
+        const inLetter =
+          textMask[maskIndex + 3] > 85;
+
+        const redAccent =
+          ((col * 7 + row * 11) % 43 === 0);
+
+        let path;
+
+        if (inLetter) {
+          path = textLines;
+        } else if (redAccent) {
+          path = redLines;
+        } else {
+          path = backgroundLines;
+        }
+
+        path.moveTo(px - dx / 2, py - dy / 2);
+        path.lineTo(px + dx / 2, py + dy / 2);
       }
-    });
+    }
 
-    // Draw regular particles.
-    ctx.fillStyle = ink;
-    ctx.beginPath();
+    /* Background flowing strokes */
 
-    particles.forEach(p => {
-      if (!p.accent) {
-        ctx.moveTo(p.x + 1.25, p.y);
-        ctx.arc(p.x, p.y, 1.25, 0, Math.PI * 2);
-      }
-    });
+    ctx.strokeStyle = 'rgba(244,241,235,0.38)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke(backgroundLines);
 
-    ctx.fill();
+    /* TEJAS typography */
 
-    // Draw red accent particles.
-    ctx.fillStyle = accent;
-    ctx.beginPath();
+    ctx.strokeStyle = LIGHT;
+    ctx.lineWidth = 1.45;
+    ctx.stroke(textLines);
 
-    particles.forEach(p => {
-      if (p.accent) {
-        ctx.moveTo(p.x + 1.35, p.y);
-        ctx.arc(p.x, p.y, 1.35, 0, Math.PI * 2);
-      }
-    });
+    /* Red signature accents */
 
-    ctx.fill();
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 1.35;
+    ctx.stroke(redLines);
   }
+
+  /* ------------------------------------------
+     CONTROLLED ANIMATION
+  ------------------------------------------ */
 
   function animate() {
-    animationId = null;
+    raf = null;
 
-    if (!visible) return;
+    if (!visible || document.hidden) return;
 
-    draw();
+    // Fade the mouse distortion away after leaving.
+    if (!pointer.inside) {
+      interactionStrength *= 0.72;
 
-    if (!reducedMotion) {
-      animationId = requestAnimationFrame(animate);
+      if (interactionStrength < 0.015) {
+        interactionStrength = 0;
+      }
+    }
+
+    render();
+
+    // Stop completely when the effect has settled.
+    if (
+      !pointer.inside &&
+      interactionStrength > 0
+    ) {
+      raf = requestAnimationFrame(animate);
     }
   }
 
-  function startAnimation() {
-    if (visible && !reducedMotion && !animationId) {
-      animationId = requestAnimationFrame(animate);
-    }
+  function requestRender() {
+    if (!visible || raf !== null || reducedMotion) return;
+
+    raf = requestAnimationFrame(animate);
   }
 
-  function handlePointerMove(event) {
-    if (event.pointerType === 'touch' || reducedMotion) return;
+  /* ------------------------------------------
+     MOUSE MOVEMENT
+  ------------------------------------------ */
+
+  canvas.addEventListener('pointermove', event => {
+    if (
+      reducedMotion ||
+      event.pointerType === 'touch'
+    ) return;
 
     const rect = canvas.getBoundingClientRect();
 
     pointer.x = event.clientX - rect.left;
     pointer.y = event.clientY - rect.top;
-    pointer.active = true;
+    pointer.inside = true;
 
-    startAnimation();
-  }
+    interactionStrength = 1;
 
-  function handlePointerLeave() {
-    pointer.active = false;
-    startAnimation();
-  }
+    requestRender();
+  }, { passive: true });
 
-  canvas.addEventListener('pointermove', handlePointerMove, {
-    passive: true
+  canvas.addEventListener('pointerleave', () => {
+    pointer.inside = false;
+    requestRender();
   });
 
-  canvas.addEventListener('pointerleave', handlePointerLeave);
+  /* ------------------------------------------
+     RESPONSIVE RESIZING
+  ------------------------------------------ */
 
-  // Rebuild particles when the layout changes.
   if ('ResizeObserver' in window) {
     const resizeObserver = new ResizeObserver(() => {
-      buildParticles();
+      buildMask();
     });
 
     resizeObserver.observe(signature);
   } else {
-    window.addEventListener('resize', buildParticles, {
+    window.addEventListener('resize', buildMask, {
       passive: true
     });
   }
 
-  // Pause the animation when the section is off-screen.
+  /* ------------------------------------------
+     PAUSE WHEN OFF SCREEN
+  ------------------------------------------ */
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
 
       if (visible) {
-        if (reducedMotion) draw();
-        else startAnimation();
-      } else if (animationId) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
+        render();
+      } else if (raf !== null) {
+        cancelAnimationFrame(raf);
+        raf = null;
       }
     });
 
     observer.observe(signature);
+  } else {
+    visible = true;
   }
 
-  // Wait for the pixel font before creating the particles.
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(buildParticles);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && raf !== null) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+  });
+
+  /* ------------------------------------------
+     LOAD FONT BEFORE DRAWING
+  ------------------------------------------ */
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(buildMask);
   } else {
-    buildParticles();
+    buildMask();
   }
 })();
